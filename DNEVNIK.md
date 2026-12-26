@@ -71,7 +71,21 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - Razlika je uglavnom u definiciji: AI je prihvatao i reklame na zidu, stubu i manjim tablama.
 - Sporne slike se ponovo gledaju s `python pregled.py sporne`. Odluke idu u `ocjene_sporne.csv`, a prve
   ocjene ostaju sačuvane.
-- Definicija bilborda: čeka odluku.
+
+### Definicija bilborda
+- **Izabrano:** velika površina postavljena za reklamiranje, samostalna ili pričvršćena na zid, čiji je
+  glavni tekst čitljiv. Ulaze i velike reklame na zgradama, ulični panoi s plakatom i LED ekrani.
+- **Ne ulaze:** male table i strelice, reklame na uličnoj rasvjeti, natpisi firmi, izlozi, kiosci, vozila.
+- **Razmatrano:** samo klasični bilbordi (usko) ili svaka čitljiva reklamna tabla (preširoko, teško
+  braniti kao bilbord). Zadatak ne daje definiciju.
+
+### Više fotografija istog bilborda
+- **Promijenjeno:** prvo je svaki bilbord trebao biti samo jednom. Sada smije više fotografija istog
+  bilborda ako su iz drugog ugla ili u drugim uslovima, jer mreža tako uči da ga prepozna u raznim situacijama.
+- **Uslov:** sve fotografije istog bilborda idu u isti skup (učenje ili provjera). Inače bi mreža na
+  provjeri vidjela bilbord koji već zna, pa bi rezultat bio nerealno dobar.
+- Skoro iste slike, snimljene jedna za drugom, ne donose ništa novo, pa ostaje najbolja.
+- U statistikama se ista reklama na istom bilbordu broji jednom.
 
 ### Ćirilica
 - **Izabrano:** ne ulazi u skup, jer bi mijenjala rezultate: OCR bi morao čitati dva pisma.
