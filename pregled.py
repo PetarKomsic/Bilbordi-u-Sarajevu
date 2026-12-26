@@ -7,6 +7,7 @@ Ocjene se odmah spremaju u ocjene.csv.
 import csv
 import json
 import os
+import re
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 STRANICA = """<!doctype html><meta charset="utf-8"><title>Pregled</title>
@@ -51,6 +52,12 @@ def ocjene():
 
 
 class Server(SimpleHTTPRequestHandler):
+    def nasa_stranica(self):
+        """Odbija zahtjeve koje salju druge web stranice otvorene u browseru."""
+        host = self.headers.get("Host")
+        return (host in ("127.0.0.1:8000", "localhost:8000")
+                and self.headers.get("Origin") in (None, f"http://{host}"))
+
     def posalji(self, tijelo, tip):
         self.send_response(200)
         self.send_header("Content-Type", tip)
@@ -58,19 +65,27 @@ class Server(SimpleHTTPRequestHandler):
         self.wfile.write(tijelo.encode())
 
     def do_GET(self):
-        if self.path == "/":
+        if not self.nasa_stranica():
+            self.send_error(403)
+        elif self.path == "/":
             self.posalji(STRANICA, "text/html; charset=utf-8")
         elif self.path == "/podaci":
             with open("kandidati/kandidati.csv", encoding="utf-8") as f:
                 lista = list(csv.DictReader(f))
             self.posalji(json.dumps({"lista": lista, "ocjene": ocjene()}), "application/json")
-        elif self.path.startswith("/kandidati/") and self.path.endswith(".jpg"):
+        elif re.fullmatch(r"/kandidati/[0-9]+\.jpg", self.path):
             super().do_GET()
         else:
             self.send_error(404)
 
     def do_POST(self):
+        if not self.nasa_stranica():
+            self.send_error(403)
+            return
         datoteka, ocjena = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if not re.fullmatch(r"[0-9]+\.jpg", datoteka) or ocjena not in ("da", "ne"):
+            self.send_error(400)
+            return
         sve = ocjene()
         sve[datoteka] = ocjena
         with open("ocjene.csv", "w", newline="", encoding="utf-8") as f:
