@@ -103,6 +103,8 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 
 ### Šta ulazi u okvir
 - **Izabrano:** samo reklamna površina, bez stuba i nogu.
+- **U praksi:** tanki ram je na većini slika ušao u okvir, a na nekima nije. Crta se rukom, pa ivice
+  odstupaju za nekoliko piksela. Kod malih bilborda to osjetnije utiče na preklapanje (IoU).
 - **Zašto:** stub ne nosi tekst, pa bi samo kvario izrez za OCR. Okvir je pravougaonik, pa kod bilborda
   snimljenog ukoso obuhvata sva četiri ugla reklame i nešto pozadine.
 - Ako je dio zaklonjen, okvir ide oko vidljivog obrisa. Kad je bilborda više, označava se najveći čitljiv.
