@@ -12,6 +12,7 @@ odbačeno i zašto. Mjesta označena s **[dopuniti]** popunjava Petar.
 | 2026-12-26 | Claude Code (Opus 5.6) | novi redoslijed i razmak od 10 m u `kandidati.py` | [dopuniti] |
 | 2026-12-26 | Claude Code (Opus 5.6) | zaštita servera u `pregled.py`, `podrucje.py` i redoslijed slika po području | [dopuniti] |
 | 2026-12-26 | Claude Code (Opus 5.6) | druga provjera slika za skup (`ocjene_ai.csv`), grupisanje ponovljenih bilborda | 70% slaganja; o spornim slikama odlučuje Petar |
+| 2026-12-26 | Claude Code (Opus 5.6) | stranica za crtanje `okviri.py`, izbacivanje skoro istih snimaka | [dopuniti] |
 
 Ocjene u `ocjene.csv` daje Petar. AI je samo predložio ispravke, a mijenjaju se tek kad ih Petar potvrdi.
 Okvire i prepise Petar radi ručno.

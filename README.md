@@ -16,6 +16,7 @@ python kandidati.py 950         # 2. preuzima slike u kandidati/ (najnovije prvo
 python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da, N = ne, B = nazad
 ```
 
+`python okviri.py` je stranica za ručno crtanje okvira na slikama iz `skup.csv` (miš, točak, Enter, B).
 `python podrucje.py` ispisuje koliko je slika za skup (Kanton Sarajevo, od 2019), a koliko u rezervi.
 `python pregled.py sporne` prikazuje samo slike iz `sporne.csv`, na kojima se dvije provjere razlikuju.
 `preuzmi_uzorak.py` je služio samo za prvi pregled 30 nasumičnih slika.
@@ -28,6 +29,8 @@ python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da
 | `kandidati/kandidati.csv` | preuzete slike i Mapillary okvir (`x1, y1, x2, y2` od 0 do 1) |
 | `ocjene.csv` | `datoteka, da/ne`, bez zaglavlja |
 | `ocjene_ai.csv` | druga provjera istih slika, radio je AI; služi samo za poređenje s `ocjene.csv` |
+| `skup.csv` | konačne slike: `datoteka, bilbord, godina`; isti broj u `bilbord` znači isti bilbord |
+| `okviri.csv` | ručno nacrtani okviri: `datoteka, x1, y1, x2, y2` od 0 do 1 (nastaje u `okviri.py`) |
 | `granica_kantona.json` | granica Kantona Sarajevo, © OpenStreetMap saradnici, ODbL |
 
 Mapillary okviri su samo pomoć pri pregledu. Okviri za učenje i prepisi rade se ručno.

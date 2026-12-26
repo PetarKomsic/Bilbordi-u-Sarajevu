@@ -93,6 +93,21 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - **Slabost:** oko polovine slika je iz 2019. Novijih na Mapillaryju nema više, a slikanje po Sarajevu
   nije izvodivo. Rezultat na novijim slikama zato treba prikazati odvojeno.
 
+### Konačan skup: 305 fotografija, 252 bilborda (`skup.csv`)
+- Izbačeno 8 slika koje krše pravila: ćirilica (243, 731), arapski tekst (433, 471), poderano (210, 220)
+  i nečitljivo (145, 587). Brojevi su redni brojevi u `kandidati.csv`.
+- Od slika istog bilborda snimljenih u razmaku do 0,5 s ostaje samo ona s većom reklamom (12 izbačeno).
+  Razmak od 1 s i više ostaje, jer vozilo za to vrijeme promijeni ugao i udaljenost.
+- Kolona `bilbord` označava slike istog bilborda. Grupe je predložio AI po izgledu i udaljenosti, a treba
+  ih pregledati prije podjele na skupove.
+
+### Šta ulazi u okvir
+- **Izabrano:** samo reklamna površina, bez stuba i nogu.
+- **Zašto:** stub ne nosi tekst, pa bi samo kvario izrez za OCR. Okvir je pravougaonik, pa kod bilborda
+  snimljenog ukoso obuhvata sva četiri ugla reklame i nešto pozadine.
+- Ako je dio zaklonjen, okvir ide oko vidljivog obrisa. Kad je bilborda više, označava se najveći čitljiv.
+- **Alat:** `okviri.py`, crta se mišem. Mapillary okvir se vidi samo dok se drži M i nikad se ne sprema.
+
 ### Ćirilica
 - **Izabrano:** ne ulazi u skup, jer bi mijenjala rezultate: OCR bi morao čitati dva pisma.
 - **Slabost:** statistika jezika važi samo za reklame na latinici. To treba navesti u radu.
