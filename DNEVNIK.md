@@ -87,6 +87,12 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - Skoro iste slike, snimljene jedna za drugom, ne donose ništa novo, pa ostaje najbolja.
 - U statistikama se ista reklama na istom bilbordu broji jednom.
 
+### Stanje nakon spornih slika
+- Petar je pregledao svih 216 spornih: 34 su prešle iz ne u da, a 2 iz da u ne. Upisano u `ocjene.csv`.
+- Skup ima 325 fotografija, oko 258 različitih bilborda: 167 iz 2019, 116 iz 2020-2022, 42 iz 2024-2025.
+- **Slabost:** oko polovine slika je iz 2019. Novijih na Mapillaryju nema više, a slikanje po Sarajevu
+  nije izvodivo. Rezultat na novijim slikama zato treba prikazati odvojeno.
+
 ### Ćirilica
 - **Izabrano:** ne ulazi u skup, jer bi mijenjala rezultate: OCR bi morao čitati dva pisma.
 - **Slabost:** statistika jezika važi samo za reklame na latinici. To treba navesti u radu.
