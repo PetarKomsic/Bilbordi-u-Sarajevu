@@ -61,6 +61,8 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
   Izuzetak je prvih 40 slika, čije su ocjene ranije zajedno pregledane.
 - Gledao je uvećan izrez oko Mapillary okvira, pa je mogao propustiti drugi dobar bilbord na slici.
 - Oko 80 od tih 390 djeluje kao ponovljen bilbord, pa bi ostalo tek oko 300. Zato je cilj podignut na 950.
+- Preuzimanje je stalo na 914: više nema slika iz Kantona od 2019. koje prolaze uslove veličine i razmaka.
+- AI je ocijenio i 164 nove. Ukupno: 471 da od 914, s ponovljenim bilbordima.
 - Konačnu ocjenu daje Petar.
 
 ### Ćirilica
