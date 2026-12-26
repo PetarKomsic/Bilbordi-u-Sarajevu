@@ -1,0 +1,86 @@
+"""Pregled kandidata u browseru: D = da, N = ne, B = nazad.
+
+    python pregled.py    pa otvori http://127.0.0.1:8000
+
+Ocjene se odmah spremaju u ocjene.csv.
+"""
+import csv
+import json
+import os
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+
+STRANICA = """<!doctype html><meta charset="utf-8"><title>Pregled</title>
+<style>body{margin:0;background:#111;color:#eee;font:18px sans-serif;text-align:center}
+#okvir{position:relative;display:inline-block}img{max-width:100vw;max-height:92vh;display:block}
+#kutija{position:absolute;border:3px solid #0f0;pointer-events:none}</style>
+<div id="info"></div><div id="okvir"><img id="slika"><div id="kutija"></div></div>
+<script>
+let lista=[], ocjene={}, i=0;
+function prikazi(){
+  const da=Object.values(ocjene).filter(v=>v==="da").length;
+  if(i>=lista.length){info.textContent=`Gotovo. Da: ${da} od ${lista.length}. B = nazad`;okvir.hidden=true;return}
+  okvir.hidden=false;
+  const k=lista[i];
+  info.textContent=`${i+1}/${lista.length} | da: ${da} | ${ocjene[k.datoteka]||""} | D = da, N = ne, B = nazad`;
+  slika.src="kandidati/"+k.datoteka;
+  Object.assign(kutija.style,{left:k.x1*100+"%",top:k.y1*100+"%",width:(k.x2-k.x1)*100+"%",height:(k.y2-k.y1)*100+"%"});
+}
+addEventListener("keydown",async e=>{
+  const t=e.key.toLowerCase();
+  if(t==="b"){i=Math.max(0,i-1);prikazi()}
+  if((t==="d"||t==="n")&&i<lista.length&&!e.repeat){
+    const d=lista[i].datoteka, o=t==="d"?"da":"ne";
+    const r=await fetch("ocjena",{method:"POST",body:JSON.stringify([d,o])});
+    if(!r.ok){info.textContent="Ocjena nije spremljena!";return}
+    ocjene[d]=o;i++;prikazi();
+  }
+});
+fetch("podaci").then(r=>r.json()).then(p=>{
+  lista=p.lista;ocjene=p.ocjene;
+  while(i<lista.length&&ocjene[lista[i].datoteka])i++;
+  prikazi();
+});
+</script>"""
+
+
+def ocjene():
+    if not os.path.exists("ocjene.csv"):
+        return {}
+    with open("ocjene.csv", encoding="utf-8") as f:
+        return dict(csv.reader(f))
+
+
+class Server(SimpleHTTPRequestHandler):
+    def posalji(self, tijelo, tip):
+        self.send_response(200)
+        self.send_header("Content-Type", tip)
+        self.end_headers()
+        self.wfile.write(tijelo.encode())
+
+    def do_GET(self):
+        if self.path == "/":
+            self.posalji(STRANICA, "text/html; charset=utf-8")
+        elif self.path == "/podaci":
+            with open("kandidati/kandidati.csv", encoding="utf-8") as f:
+                lista = list(csv.DictReader(f))
+            self.posalji(json.dumps({"lista": lista, "ocjene": ocjene()}), "application/json")
+        elif self.path.startswith("/kandidati/") and self.path.endswith(".jpg"):
+            super().do_GET()
+        else:
+            self.send_error(404)
+
+    def do_POST(self):
+        datoteka, ocjena = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        sve = ocjene()
+        sve[datoteka] = ocjena
+        with open("ocjene.csv", "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerows(sve.items())
+        self.posalji("ok", "text/plain")
+
+    def log_message(self, *args):
+        pass
+
+
+if __name__ == "__main__":
+    print("Otvori http://127.0.0.1:8000   (Ctrl+C za kraj)")
+    HTTPServer(("127.0.0.1", 8000), Server).serve_forever()

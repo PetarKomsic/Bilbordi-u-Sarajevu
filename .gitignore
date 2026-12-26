@@ -1,0 +1,13 @@
+# Fotografije: prevelike za repo, preuzimaju se skriptama (vidi README.md)
+*.jpg
+*.png
+
+# Tajne
+.env*
+*token*
+
+# Tekst zadatka (nije moj dokument)
+KN210-*.pdf
+
+__pycache__/
+.venv/
