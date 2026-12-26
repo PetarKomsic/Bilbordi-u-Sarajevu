@@ -12,11 +12,11 @@ Treba samo Python 3 (bez dodatnih biblioteka) i besplatan Mapillary token:
 ```sh
 export MLY_TOKEN="..."          # token ne ide u repo
 python mapillary_brojac.py      # 1. reklamne oznake u Sarajevu -> reklame.csv
-python kandidati.py 600         # 2. preuzima slike u kandidati/, nastavlja gdje je stao
+python kandidati.py 750         # 2. preuzima slike u kandidati/ (najnovije prvo), nastavlja gdje je stao
 python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da, N = ne, B = nazad
 ```
 
-`python podrucje.py` ispisuje koliko je slika u Kantonu Sarajevo, a koliko izvan njega (rezerva).
+`python podrucje.py` ispisuje koliko je slika za skup (Kanton Sarajevo, od 2019), a koliko u rezervi.
 `preuzmi_uzorak.py` je služio samo za prvi pregled 30 nasumičnih slika.
 
 ## Podaci

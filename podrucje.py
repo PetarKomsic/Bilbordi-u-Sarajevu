@@ -1,11 +1,13 @@
-"""Odredjuje da li je bilbord u Kantonu Sarajevo ili izvan njega (Istocno Sarajevo).
+"""Odredjuje koje slike ulaze u skup: iz Kantona Sarajevo i snimljene od OD_GODINE.
 
-    python podrucje.py    (ispise koliko je slika u kojem podrucju)
+    python podrucje.py    (ispise koliko je slika za skup, a koliko u rezervi)
 
 Granica je iz OpenStreetMapa (relacija 2528151), kao lista tacaka [lon, lat].
 """
 import csv
 import json
+
+OD_GODINE = 2019
 
 
 def unutra(x, y, granica):
@@ -17,23 +19,27 @@ def unutra(x, y, granica):
     return rezultat
 
 
-def oznake_u_kantonu():
+def dozvoljene():
+    """Vraca {(oznaka_id, slika_id): (godina, lon, lat)} za sve sto smije u skup."""
     with open("granica_kantona.json", encoding="utf-8") as f:
         granica = json.load(f)
     with open("reklame.csv", encoding="utf-8") as f:
-        lokacije = {r["oznaka_id"]: (float(r["lon"]), float(r["lat"])) for r in csv.DictReader(f)}
-    return {o for o, (lon, lat) in lokacije.items() if unutra(lon, lat, granica)}
+        redovi = list(csv.DictReader(f))
+    lokacije = {r["oznaka_id"]: (float(r["lon"]), float(r["lat"])) for r in redovi}
+    kanton = {o for o, (lon, lat) in lokacije.items() if unutra(lon, lat, granica)}
+    return {(r["oznaka_id"], r["slika_id"]): (int(r["captured_at"][:4]), *lokacije[r["oznaka_id"]])
+            for r in redovi if r["oznaka_id"] in kanton and int(r["captured_at"][:4] or 0) >= OD_GODINE}
 
 
 if __name__ == "__main__":
     kvadrat = [[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]
     assert unutra(1, 1, kvadrat) and not unutra(3, 1, kvadrat) and not unutra(-1, 1, kvadrat)
-    kanton = oznake_u_kantonu()
+    skup = dozvoljene()
     with open("ocjene.csv", encoding="utf-8") as f:
         ocjene = dict(csv.reader(f))
     with open("kandidati/kandidati.csv", encoding="utf-8") as f:
         slike = list(csv.DictReader(f))
-    for ime, dio in (("Kanton Sarajevo", [s for s in slike if s["oznaka_id"] in kanton]),
-                     ("Izvan (rezerva)", [s for s in slike if s["oznaka_id"] not in kanton])):
+    for ime, dio in (("Za skup", [s for s in slike if (s["oznaka_id"], s["slika_id"]) in skup]),
+                     ("Rezerva", [s for s in slike if (s["oznaka_id"], s["slika_id"]) not in skup])):
         ocijenjene = [ocjene[s["datoteka"]] for s in dio if s["datoteka"] in ocjene]
         print(f"{ime}: {len(dio)} slika, ocijenjeno {len(ocijenjene)}, da {ocijenjene.count('da')}")

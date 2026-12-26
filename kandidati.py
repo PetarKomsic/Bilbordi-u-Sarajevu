@@ -2,28 +2,47 @@
 
     python kandidati.py        (40 kandidata)
     python kandidati.py 600    (ukupno 600, nastavlja gdje je stao)
+
+Ide od najnovije godine prema starijim. Broje se samo slike koje smiju u skup (podrucje.py).
 """
 import base64
 import csv
 import json
+import math
 import os
 import random
 import sys
+import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+from podrucje import dozvoljene
+
 MIN_SIRINA, MIN_VISINA = 150, 80  # velicina reklame u pikselima na slici sirine 2048
 NITI = 8                          # koliko oznaka se obradjuje odjednom
-PO_OZNACI = 8                     # koliko slika iste oznake se isproba
+PO_OZNACI = 8                     # koliko slika iste oznake se isproba u jednoj godini
+RAZMAK = 10                       # metara; blize oznake smatramo istim bilbordom
 POLJA = ["datoteka", "slika_id", "oznaka_id", "x1", "y1", "x2", "y2"]
 CSV = "kandidati/kandidati.csv"
 
 
 def api(putanja, token, polja):
     parametri = urllib.parse.urlencode({"access_token": token, "fields": polja})
-    with urllib.request.urlopen(f"https://graph.mapillary.com/{putanja}?{parametri}", timeout=60) as o:
-        return json.load(o)
+    for pokusaj in range(3):
+        try:
+            with urllib.request.urlopen(f"https://graph.mapillary.com/{putanja}?{parametri}", timeout=60) as o:
+                return json.load(o)
+        except OSError:
+            if pokusaj == 2:
+                raise
+            time.sleep(1 + pokusaj)
+
+
+def udaljenost(a, b):
+    """Metri izmedju dvije tacke (lon, lat). Za ovako male razmake Zemlja je ravna."""
+    metara = 111_200  # duzina jednog stepena geografske sirine
+    return math.hypot((a[0] - b[0]) * metara * math.cos(math.radians(a[1])), (a[1] - b[1]) * metara)
 
 
 def varint(b, i):
@@ -94,12 +113,12 @@ def najbolja_slika(idjevi, token):
     najbolja = None
     for sid in random.sample(idjevi, min(PO_OZNACI, len(idjevi))):
         try:
-            slika = api(sid, token, "thumb_2048_url,is_pano,width,height")
+            slika = api(sid, token, "thumb_2048_url,is_pano,width,height,detections.value,detections.geometry")
             if slika.get("is_pano"):
                 continue
             omjer = slika["height"] / slika["width"]
             sirina = 2048 if omjer <= 1 else 2048 / omjer
-            for d in api(f"{sid}/detections", token, "value,geometry")["data"]:
+            for d in slika.get("detections", {}).get("data", []):
                 if d["value"] != "object--sign--advertisement":
                     continue
                 o = okvir(d["geometry"])
@@ -120,10 +139,11 @@ def main():
         sys.exit("Postavi MLY_TOKEN.")
     cilj = int(sys.argv[1]) if len(sys.argv) > 1 else 40
 
-    oznake = {}
-    with open("reklame.csv", encoding="utf-8") as f:
-        for red in csv.DictReader(f):
-            oznake.setdefault(red["oznaka_id"], []).append(red["slika_id"])
+    skup = dozvoljene()
+    mjesto, slike_oznake = {}, {}
+    for (oid, sid), (godina, lon, lat) in skup.items():
+        mjesto[oid] = (lon, lat)
+        slike_oznake.setdefault((godina, oid), []).append(sid)
 
     os.makedirs("kandidati", exist_ok=True)
     gotovi = []
@@ -131,39 +151,43 @@ def main():
         with open(CSV, encoding="utf-8") as f:
             gotovi = list(csv.DictReader(f))
     slike = {r["slika_id"] for r in gotovi}
-    obradene = {r["oznaka_id"] for r in gotovi}
-    broj = len(gotovi)
+    zauzeta = [mjesto[r["oznaka_id"]] for r in gotovi if (r["oznaka_id"], r["slika_id"]) in skup]
 
-    redoslijed = sorted(oznake)
+    def slobodna(oid):
+        return all(udaljenost(mjesto[oid], m) >= RAZMAK for m in zauzeta)
+
     random.seed(3)
-    random.shuffle(redoslijed)
+    red = sorted(slike_oznake)
+    random.shuffle(red)
+    red.sort(key=lambda par: -par[0])  # najnovija godina prva, unutar godine slucajno
 
-    with open(CSV, "a", newline="", encoding="utf-8") as f:
+    with open(CSV, "a", newline="", encoding="utf-8") as f, ThreadPoolExecutor(NITI) as bazen:
         pisac = csv.DictWriter(f, POLJA)
         if not gotovi:
             pisac.writeheader()
-        cekaju = [o for o in redoslijed if o not in obradene]
-        with ThreadPoolExecutor(NITI) as bazen:
-            for pocetak in range(0, len(cekaju), NITI):
-                if broj >= cilj:
-                    break
-                grupa = cekaju[pocetak:pocetak + NITI]
-                rezultati = bazen.map(lambda o: najbolja_slika([x for x in oznake[o] if x not in slike], token), grupa)
-                for oid, n in zip(grupa, rezultati):
-                    if broj >= cilj or not n or n[1] in slike:
-                        continue
-                    _, sid, o, url = n
-                    datoteka = f"{sid}.jpg"
-                    try:
-                        urllib.request.urlretrieve(url, f"kandidati/{datoteka}")
-                    except OSError as greska:
-                        print(f"  {sid}: {greska}")
-                        continue
-                    pisac.writerow(dict(zip(POLJA, [datoteka, sid, oid, *[f"{v:.4f}" for v in o]])))
-                    f.flush()
-                    slike.add(sid)
-                    broj += 1
-                    print(f"{broj}/{cilj}", flush=True)
+        while red and len(zauzeta) < cilj:
+            grupa = []
+            while red and len(grupa) < NITI:
+                par = red.pop(0)
+                if slobodna(par[1]):
+                    grupa.append(par)
+            rezultati = bazen.map(
+                lambda par: najbolja_slika([x for x in slike_oznake[par] if x not in slike], token), grupa)
+            for (godina, oid), n in zip(grupa, rezultati):
+                if len(zauzeta) >= cilj or not n or n[1] in slike or not slobodna(oid):
+                    continue
+                _, sid, o, url = n
+                datoteka = f"{sid}.jpg"
+                try:
+                    urllib.request.urlretrieve(url, f"kandidati/{datoteka}")
+                except OSError as greska:
+                    print(f"  {sid}: {greska}")
+                    continue
+                pisac.writerow(dict(zip(POLJA, [datoteka, sid, oid, *[f"{v:.4f}" for v in o]])))
+                f.flush()
+                slike.add(sid)
+                zauzeta.append(mjesto[oid])
+                print(f"{len(zauzeta)}/{cilj} ({godina})", flush=True)
 
 
 if __name__ == "__main__":

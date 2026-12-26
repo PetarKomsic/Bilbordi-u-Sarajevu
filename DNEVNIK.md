@@ -40,7 +40,21 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 ### Datumi snimanja
 - `mapillary_brojac.py` sada uz svaku sliku čuva i datum snimanja (`captured_at`), jer je dio slika star.
 - Od 29934 slike 24798 je iz 2016-2019, a 3583 iz 2024. i kasnije. Iz 2023. nema nijedne.
-- Granica po godini: čeka odluku.
+
+### Granica po godini: od 2019, najnovije prvo
+- **Razmatrano:** od 2024 (procjena oko 140 dobrih slika), od 2020 (oko 250), od 2019 (preko 600).
+- **Izabrano:** `kandidati.py` ide od najnovije godine prema starijim i staje kad skupi traženi broj,
+  a najdalje do 2019.
+- **Zašto:** novije slike bolje opisuju današnje reklame i očekuje se bolji kvalitet, ali ih nema
+  dovoljno za 300. Iz 2018. je od 11 ocijenjenih slika prihvaćeno samo nekoliko, a iz 2019. 12 od 17.
+- **Slabost:** novije nije uvijek bolje, mnoge slike iz 2024. su tamne. Skup miješa više godina.
+- Ranije preuzete starije slike i njihove ocjene nisu obrisane. U pregledu su na kraju, kao rezerva.
+
+### Isti bilbord samo jednom
+- **Izabrano:** oznaka bliža od 10 m već uzetoj se preskače.
+- **Zašto ne veći razmak:** isti bilbordi su imali oznake udaljene 3-72 m, a različiti i samo 27 m, pa
+  udaljenost sama nije dovoljna. Ostali duplikati se izbacuju pregledom nakon ocjenjivanja.
+- **Cilj 750 umjesto 600:** oko pola kandidata otpada pri ocjenjivanju, a dio su duplikati.
 
 ### Ćirilica
 - **Izabrano:** ne ulazi u skup, jer bi mijenjala rezultate: OCR bi morao čitati dva pisma.
@@ -49,4 +63,4 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 ### Područje: prvo Kanton Sarajevo
 - **Izabrano:** koriste se slike iz Kantona Sarajevo. Istočno Sarajevo je rezerva ako ih ne bude 300.
 - **Kako:** `podrucje.py` provjerava je li lokacija oznake unutar granice Kantona iz OpenStreetMapa.
-  `pregled.py` slike izvan Kantona prikazuje na kraju. Unutra je 3808 od 4142 oznake.
+  `kandidati.py` uzima samo Kanton, a `pregled.py` ranije slike izvan njega prikazuje na kraju. Unutra je 3808 od 4142 oznake.

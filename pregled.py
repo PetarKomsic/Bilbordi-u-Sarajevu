@@ -2,7 +2,7 @@
 
     python pregled.py    pa otvori http://127.0.0.1:8000
 
-Prvo idu slike iz Kantona Sarajevo, a Istocno Sarajevo je na kraju kao rezerva.
+Prvo idu slike za skup, a stare i one izvan Kantona su na kraju kao rezerva.
 Ocjene se odmah spremaju u ocjene.csv.
 """
 import csv
@@ -11,7 +11,7 @@ import os
 import re
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
-from podrucje import oznake_u_kantonu
+from podrucje import dozvoljene
 
 STRANICA = """<!doctype html><meta charset="utf-8"><title>Pregled</title>
 <style>body{margin:0;background:#111;color:#eee;font:18px sans-serif;text-align:center}
@@ -25,7 +25,7 @@ function prikazi(){
   if(i>=lista.length){info.textContent=`Gotovo. Da: ${da} od ${lista.length}. B = nazad`;okvir.hidden=true;return}
   okvir.hidden=false;
   const k=lista[i];
-  info.textContent=`${i+1}/${lista.length} | da: ${da} | ${ocjene[k.datoteka]||""} | ${k.rezerva?"REZERVA (izvan Kantona) | ":""}D = da, N = ne, B = nazad`;
+  info.textContent=`${i+1}/${lista.length} | da: ${da} | ${ocjene[k.datoteka]||""} | ${k.rezerva?"REZERVA (stara ili izvan Kantona) | ":""}D = da, N = ne, B = nazad`;
   slika.src="kandidati/"+k.datoteka;
   Object.assign(kutija.style,{left:k.x1*100+"%",top:k.y1*100+"%",width:(k.x2-k.x1)*100+"%",height:(k.y2-k.y1)*100+"%"});
 }
@@ -75,10 +75,10 @@ class Server(SimpleHTTPRequestHandler):
         elif self.path == "/podaci":
             with open("kandidati/kandidati.csv", encoding="utf-8") as f:
                 lista = list(csv.DictReader(f))
-            kanton = oznake_u_kantonu()
+            skup = dozvoljene()
             for k in lista:
-                k["rezerva"] = k["oznaka_id"] not in kanton
-            lista.sort(key=lambda k: k["rezerva"])  # Istocno Sarajevo ide na kraj
+                k["rezerva"] = (k["oznaka_id"], k["slika_id"]) not in skup
+            lista.sort(key=lambda k: k["rezerva"])  # rezerva ide na kraj
             self.posalji(json.dumps({"lista": lista, "ocjene": ocjene()}), "application/json")
         elif re.fullmatch(r"/kandidati/[0-9]+\.jpg", self.path):
             super().do_GET()
