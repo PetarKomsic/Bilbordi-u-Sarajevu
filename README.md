@@ -17,6 +17,7 @@ python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da
 ```
 
 `python podrucje.py` ispisuje koliko je slika za skup (Kanton Sarajevo, od 2019), a koliko u rezervi.
+`python pregled.py sporne` prikazuje samo slike iz `sporne.csv`, na kojima se dvije provjere razlikuju.
 `preuzmi_uzorak.py` je služio samo za prvi pregled 30 nasumičnih slika.
 
 ## Podaci

@@ -11,7 +11,7 @@ odbačeno i zašto. Mjesta označena s **[dopuniti]** popunjava Petar.
 | 2026-12-26 | Claude Code (Opus 5.6) | datum snimanja u `mapillary_brojac.py`, pregled po godinama i procjena granice | Petar odlučio: najnovije prvo, isti bilbord samo jednom |
 | 2026-12-26 | Claude Code (Opus 5.6) | novi redoslijed i razmak od 10 m u `kandidati.py` | [dopuniti] |
 | 2026-12-26 | Claude Code (Opus 5.6) | zaštita servera u `pregled.py`, `podrucje.py` i redoslijed slika po području | [dopuniti] |
-| 2026-12-26 | Claude Code (Opus 5.6) | druga provjera slika za skup (`ocjene_ai.csv`) | [dopuniti nakon poređenja] |
+| 2026-12-26 | Claude Code (Opus 5.6) | druga provjera slika za skup (`ocjene_ai.csv`), grupisanje ponovljenih bilborda | 70% slaganja; o spornim slikama odlučuje Petar |
 
 Ocjene u `ocjene.csv` daje Petar. AI je samo predložio ispravke, a mijenjaju se tek kad ih Petar potvrdi.
 Okvire i prepise Petar radi ručno.

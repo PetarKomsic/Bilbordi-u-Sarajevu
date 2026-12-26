@@ -65,6 +65,14 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - AI je ocijenio i 164 nove. Ukupno: 471 da od 914, s ponovljenim bilbordima.
 - Konačnu ocjenu daje Petar.
 
+### Poređenje dvije provjere
+- Petar je prihvatio 293 od 914 slika, AI 471. Bez prvih 40 slažu se na 70% slika (kapa 0,41).
+- Prihvaćene 293 slike su oko 226 različitih bilborda (grupe je predložio AI, treba ih potvrditi).
+- Razlika je uglavnom u definiciji: AI je prihvatao i reklame na zidu, stubu i manjim tablama.
+- Sporne slike se ponovo gledaju s `python pregled.py sporne`. Odluke idu u `ocjene_sporne.csv`, a prve
+  ocjene ostaju sačuvane.
+- Definicija bilborda: čeka odluku.
+
 ### Ćirilica
 - **Izabrano:** ne ulazi u skup, jer bi mijenjala rezultate: OCR bi morao čitati dva pisma.
 - **Slabost:** statistika jezika važi samo za reklame na latinici. To treba navesti u radu.

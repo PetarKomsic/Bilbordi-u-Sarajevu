@@ -4,14 +4,20 @@
 
 Prvo idu slike za skup, a stare i one izvan Kantona su na kraju kao rezerva.
 Ocjene se odmah spremaju u ocjene.csv.
+
+    python pregled.py sporne    prikazuje samo slike iz sporne.csv, a odluke sprema u ocjene_sporne.csv
 """
 import csv
 import json
 import os
 import re
+import sys
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 
 from podrucje import dozvoljene
+
+SPORNE = sys.argv[1:] == ["sporne"]
+OCJENE = "ocjene_sporne.csv" if SPORNE else "ocjene.csv"
 
 STRANICA = """<!doctype html><meta charset="utf-8"><title>Pregled</title>
 <style>body{margin:0;background:#111;color:#eee;font:18px sans-serif;text-align:center}
@@ -25,7 +31,7 @@ function prikazi(){
   if(i>=lista.length){info.textContent=`Gotovo. Da: ${da} od ${lista.length}. B = nazad`;okvir.hidden=true;return}
   okvir.hidden=false;
   const k=lista[i];
-  info.textContent=`${i+1}/${lista.length} | da: ${da} | ${ocjene[k.datoteka]||""} | ${k.rezerva?"REZERVA (stara ili izvan Kantona) | ":""}D = da, N = ne, B = nazad`;
+  info.textContent=`${i+1}/${lista.length} | da: ${da} | ${ocjene[k.datoteka]||""} | ${k.rezerva?"REZERVA (stara ili izvan Kantona) | ":""}${k.napomena?k.napomena+" | ":""}D = da, N = ne, B = nazad`;
   slika.src="kandidati/"+k.datoteka;
   Object.assign(kutija.style,{left:k.x1*100+"%",top:k.y1*100+"%",width:(k.x2-k.x1)*100+"%",height:(k.y2-k.y1)*100+"%"});
 }
@@ -48,9 +54,9 @@ fetch("podaci").then(r=>r.json()).then(p=>{
 
 
 def ocjene():
-    if not os.path.exists("ocjene.csv"):
+    if not os.path.exists(OCJENE):
         return {}
-    with open("ocjene.csv", encoding="utf-8") as f:
+    with open(OCJENE, encoding="utf-8") as f:
         return dict(csv.reader(f))
 
 
@@ -79,6 +85,10 @@ class Server(SimpleHTTPRequestHandler):
             for k in lista:
                 k["rezerva"] = (k["oznaka_id"], k["slika_id"]) not in skup
             lista.sort(key=lambda k: k["rezerva"])  # rezerva ide na kraj
+            if SPORNE:
+                with open("sporne.csv", encoding="utf-8") as f:
+                    napomene = dict(csv.reader(f))
+                lista = [k | {"napomena": napomene[k["datoteka"]]} for k in lista if k["datoteka"] in napomene]
             self.posalji(json.dumps({"lista": lista, "ocjene": ocjene()}), "application/json")
         elif re.fullmatch(r"/kandidati/[0-9]+\.jpg", self.path):
             super().do_GET()
@@ -95,7 +105,7 @@ class Server(SimpleHTTPRequestHandler):
             return
         sve = ocjene()
         sve[datoteka] = ocjena
-        with open("ocjene.csv", "w", newline="", encoding="utf-8") as f:
+        with open(OCJENE, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerows(sve.items())
         self.posalji("ok", "text/plain")
 
