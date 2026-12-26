@@ -12,7 +12,7 @@ Treba samo Python 3 (bez dodatnih biblioteka) i besplatan Mapillary token:
 ```sh
 export MLY_TOKEN="..."          # token ne ide u repo
 python mapillary_brojac.py      # 1. reklamne oznake u Sarajevu -> reklame.csv
-python kandidati.py 750         # 2. preuzima slike u kandidati/ (najnovije prvo), nastavlja gdje je stao
+python kandidati.py 950         # 2. preuzima slike u kandidati/ (najnovije prvo), nastavlja gdje je stao
 python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da, N = ne, B = nazad
 ```
 
@@ -26,6 +26,7 @@ python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da
 | `reklame.csv` | oznake: `oznaka_id, lon, lat, slika_id, link, captured_at` (jedan red po slici na kojoj se oznaka vidi) |
 | `kandidati/kandidati.csv` | preuzete slike i Mapillary okvir (`x1, y1, x2, y2` od 0 do 1) |
 | `ocjene.csv` | `datoteka, da/ne`, bez zaglavlja |
+| `ocjene_ai.csv` | druga provjera istih slika, radio je AI; služi samo za poređenje s `ocjene.csv` |
 | `granica_kantona.json` | granica Kantona Sarajevo, © OpenStreetMap saradnici, ODbL |
 
 Mapillary okviri su samo pomoć pri pregledu. Okviri za učenje i prepisi rade se ručno.

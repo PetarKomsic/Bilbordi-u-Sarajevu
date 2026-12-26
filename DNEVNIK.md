@@ -56,6 +56,13 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
   udaljenost sama nije dovoljna. Ostali duplikati se izbacuju pregledom nakon ocjenjivanja.
 - **Cilj 750 umjesto 600:** oko pola kandidata otpada pri ocjenjivanju, a dio su duplikati.
 
+### Druga provjera i proširenje na 950 kandidata
+- AI je po istim pravilima ocijenio svih 750 slika, bez uvida u `ocjene.csv`: 390 da, 360 ne.
+  Izuzetak je prvih 40 slika, čije su ocjene ranije zajedno pregledane.
+- Gledao je uvećan izrez oko Mapillary okvira, pa je mogao propustiti drugi dobar bilbord na slici.
+- Oko 80 od tih 390 djeluje kao ponovljen bilbord, pa bi ostalo tek oko 300. Zato je cilj podignut na 950.
+- Konačnu ocjenu daje Petar.
+
 ### Ćirilica
 - **Izabrano:** ne ulazi u skup, jer bi mijenjala rezultate: OCR bi morao čitati dva pisma.
 - **Slabost:** statistika jezika važi samo za reklame na latinici. To treba navesti u radu.
