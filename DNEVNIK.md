@@ -24,16 +24,23 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - **Slabost:** jedan bilbord može imati više oznaka, pa duplikati ostaju mogući.
 
 ### Pravilo za prihvatanje slike
-- **Da:** svaka reklama na bilbordu ili reklamnom panou, i kad na njoj ima strelica.
-- **Ne:** saobraćajni znakovi i putokazi, natpisi radnji i zgrada, grafiti, reklame na ćirilici.
-- **Promijenjeno isti dan:** prvo se tražio i čitljiv glavni tekst. Odustalo se od toga, pa skup sadrži i
-  tamne i mutne bilborde (npr. br. 26 i 28). Na njima će OCR griješiti, i to treba izmjeriti.
+- **Da:** reklama na bilbordu ili reklamnom panou, i kad na njoj ima strelica, ako je glavni tekst čitljiv.
+- **Ne:** saobraćajni znakovi i putokazi, natpisi radnji i zgrada, grafiti, reklame na ćirilici,
+  poderani i nečitljivi bilbordi.
+- **Zašto čitljivost:** s nečitljivog bilborda ne može se izvući ni ko se ni šta reklamira.
+- **Slabost:** skup je zato lakši od stvarnih fotografija, pa OCR rezultat važi za čitljive bilborde.
 - Kad je na slici više bilborda, označava se najveći.
 
 ### Probnih 40 slika
 - Prvi pregled: 23 prihvaćene. Druga provjera, bez uvida u prvu: 20 da, 8 granično, 12 ne.
 - Od 32 slike o kojima je druga provjera imala jasan stav, ocjene se razlikuju na jednoj (br. 22).
-- Ispravke: br. 22 i 21 iz ne u da. Br. 26 i 28 ostaju da. Sada je 25 od 40 prihvaćeno.
+- Ispravke: br. 22 i 21 iz ne u da. Br. 26 (pretamno) i 28 (mutno) iz da u ne. Br. 38 (poderan)
+  ostaje ne. Sada je 23 od 40 prihvaćeno.
+
+### Datumi snimanja
+- `mapillary_brojac.py` sada uz svaku sliku čuva i datum snimanja (`captured_at`), jer je dio slika star.
+- Od 29934 slike 24798 je iz 2016-2019, a 3583 iz 2024. i kasnije. Iz 2023. nema nijedne.
+- Granica po godini: čeka odluku.
 
 ### Ćirilica
 - **Izabrano:** ne ulazi u skup, jer bi mijenjala rezultate: OCR bi morao čitati dva pisma.

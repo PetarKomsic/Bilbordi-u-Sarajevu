@@ -9,9 +9,12 @@ import json
 import os
 import random
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 
 # Okvir oko Sarajeva: zapad, jug, istok, sjever
 ZAPAD, JUG, ISTOK, SJEVER = 18.25, 43.80, 18.50, 43.90
@@ -60,6 +63,23 @@ def skupi(bbox, token, dubina=0):
     return rezultat
 
 
+def datumi(idjevi, token):
+    """Za najvise 50 slika vraca {id: datum snimanja}. Mapillary vrijeme daje u milisekundama."""
+    parametri = urllib.parse.urlencode({
+        "access_token": token, "image_ids": ",".join(idjevi), "fields": "id,captured_at"})
+    for pokusaj in range(4):
+        try:
+            with urllib.request.urlopen(f"https://graph.mapillary.com/images?{parametri}", timeout=60) as odgovor:
+                podaci = json.load(odgovor)["data"]
+            return {s["id"]: datetime.fromtimestamp(s["captured_at"] / 1000, timezone.utc).date().isoformat()
+                    for s in podaci if s.get("captured_at")}
+        except OSError as greska:
+            problem = greska
+            time.sleep(2 ** pokusaj)
+    print(f"  datumi nisu ucitani za {len(idjevi)} slika: {problem}")
+    return {}
+
+
 def main():
     token = os.environ.get("MLY_TOKEN")
     if not token:
@@ -76,24 +96,31 @@ def main():
                 oznake[o["id"]] = o
             print(f"Celija {i * ny + j + 1}/{nx * ny}: ukupno {len(oznake)} oznaka", flush=True)
 
-    slike = {}
+    redovi, slike = [], {}
+    for oid, o in oznake.items():
+        lon, lat = o["geometry"]["coordinates"]
+        lista = o.get("images", [])
+        if isinstance(lista, dict):
+            lista = lista.get("data", [])
+        for s in lista:
+            slike[s["id"]] = f"https://www.mapillary.com/app/?pKey={s['id']}"
+            redovi.append([oid, lon, lat, s["id"], slike[s["id"]]])
+
+    print("Ucitavam datume snimanja...", flush=True)
+    idjevi, datum = sorted(slike), {}
+    with ThreadPoolExecutor(4) as bazen:
+        for dio in bazen.map(lambda i: datumi(idjevi[i:i + 50], token), range(0, len(idjevi), 50)):
+            datum.update(dio)
+
     with open("reklame.csv", "w", newline="", encoding="utf-8") as f:
         pisac = csv.writer(f)
-        pisac.writerow(["oznaka_id", "lon", "lat", "slika_id", "link"])
-        for oid, o in oznake.items():
-            lon, lat = o["geometry"]["coordinates"]
-            lista = o.get("images", [])
-            if isinstance(lista, dict):
-                lista = lista.get("data", [])
-            for s in lista:
-                slike[s["id"]] = f"https://www.mapillary.com/app/?pKey={s['id']}"
-                pisac.writerow([oid, lon, lat, s["id"],
-                                f"https://www.mapillary.com/app/?pKey={s['id']}"])
+        pisac.writerow(["oznaka_id", "lon", "lat", "slika_id", "link", "captured_at"])
+        pisac.writerows(red + [datum.get(red[3], "")] for red in redovi)
 
     if neuspjele:
         print(f"Nepotpuno: {len(neuspjele)} malih celija nije ucitano.")
     print(f"Reklamnih oznaka: {len(oznake)}")
-    print(f"Razlicitih slika: {len(slike)}")
+    print(f"Razlicitih slika: {len(slike)}, bez datuma: {len(slike) - len(datum)}")
     random.seed(1)
     uzorak = random.sample(sorted(slike.values()), min(30, len(slike)))
     with open("uzorak.txt", "w", encoding="utf-8") as f:

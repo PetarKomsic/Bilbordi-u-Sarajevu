@@ -23,7 +23,7 @@ python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da
 
 | Datoteka | Sadržaj |
 |---|---|
-| `reklame.csv` | oznake: `oznaka_id, lon, lat, slika_id, link` (jedan red po slici na kojoj se oznaka vidi) |
+| `reklame.csv` | oznake: `oznaka_id, lon, lat, slika_id, link, captured_at` (jedan red po slici na kojoj se oznaka vidi) |
 | `kandidati/kandidati.csv` | preuzete slike i Mapillary okvir (`x1, y1, x2, y2` od 0 do 1) |
 | `ocjene.csv` | `datoteka, da/ne`, bez zaglavlja |
 | `granica_kantona.json` | granica Kantona Sarajevo, © OpenStreetMap saradnici, ODbL |
