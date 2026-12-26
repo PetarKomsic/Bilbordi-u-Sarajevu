@@ -7,7 +7,8 @@ odbačeno i zašto. Mjesta označena s **[dopuniti]** popunjava Petar.
 |---|---|---|---|
 | 2026-12-26 | [dopuniti] | skripte `mapillary_brojac.py`, `preuzmi_uzorak.py`, `kandidati.py`, `pregled.py` | [dopuniti] |
 | 2026-12-26 | [dopuniti] | druga provjera probnih 40 slika | [dopuniti] |
-| 2026-12-26 | Claude Code (Opus 5.6) | `.gitignore`, README, početni DNEVNIK, poređenje ocjena i prijedlozi za sporne slike | [dopuniti nakon potvrde ocjena] |
+| 2026-12-26 | Claude Code (Opus 5.6) | `.gitignore`, README, početni DNEVNIK, poređenje ocjena i prijedlozi za sporne slike | prihvaćeno 22 → da; odbijeno 26 i 28 → ne i uključivanje ćirilice; 21 → da po Petrovom pravilu |
+| 2026-12-26 | Claude Code (Opus 5.6) | zaštita servera u `pregled.py`, `podrucje.py` i redoslijed slika po području | [dopuniti] |
 
 Ocjene u `ocjene.csv` daje Petar. AI je samo predložio ispravke, a mijenjaju se tek kad ih Petar potvrdi.
 Okvire i prepise Petar radi ručno.

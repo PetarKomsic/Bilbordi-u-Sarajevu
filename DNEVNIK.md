@@ -24,16 +24,22 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - **Slabost:** jedan bilbord može imati više oznaka, pa duplikati ostaju mogući.
 
 ### Pravilo za prihvatanje slike
-- **Da:** reklamni pano čiji je glavni tekst čitljiv.
-- **Ne:** natpisi radnji i zgrada, putokazi, grafiti, nečitljiv tekst.
+- **Da:** svaka reklama na bilbordu ili reklamnom panou, i kad na njoj ima strelica.
+- **Ne:** saobraćajni znakovi i putokazi, natpisi radnji i zgrada, grafiti, reklame na ćirilici.
+- **Promijenjeno isti dan:** prvo se tražio i čitljiv glavni tekst. Odustalo se od toga, pa skup sadrži i
+  tamne i mutne bilborde (npr. br. 26 i 28). Na njima će OCR griješiti, i to treba izmjeriti.
 - Kad je na slici više bilborda, označava se najveći.
 
 ### Probnih 40 slika
 - Prvi pregled: 23 prihvaćene. Druga provjera, bez uvida u prvu: 20 da, 8 granično, 12 ne.
 - Od 32 slike o kojima je druga provjera imala jasan stav, ocjene se razlikuju na jednoj (br. 22).
-- Ispravke: čekaju potvrdu.
+- Ispravke: br. 22 i 21 iz ne u da. Br. 26 i 28 ostaju da. Sada je 25 od 40 prihvaćeno.
 
-### Otvoreno
-- Putokazne reklame (reklama sa strelicom i udaljenošću)?
-- Reklame na ćirilici?
-- Istočno Sarajevo?
+### Ćirilica
+- **Izabrano:** ne ulazi u skup, jer bi mijenjala rezultate: OCR bi morao čitati dva pisma.
+- **Slabost:** statistika jezika važi samo za reklame na latinici. To treba navesti u radu.
+
+### Područje: prvo Kanton Sarajevo
+- **Izabrano:** koriste se slike iz Kantona Sarajevo. Istočno Sarajevo je rezerva ako ih ne bude 300.
+- **Kako:** `podrucje.py` provjerava je li lokacija oznake unutar granice Kantona iz OpenStreetMapa.
+  `pregled.py` slike izvan Kantona prikazuje na kraju. Unutra je 3808 od 4142 oznake.

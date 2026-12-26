@@ -16,6 +16,7 @@ python kandidati.py 600         # 2. preuzima slike u kandidati/, nastavlja gdje
 python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da, N = ne, B = nazad
 ```
 
+`python podrucje.py` ispisuje koliko je slika u Kantonu Sarajevo, a koliko izvan njega (rezerva).
 `preuzmi_uzorak.py` je služio samo za prvi pregled 30 nasumičnih slika.
 
 ## Podaci
@@ -25,6 +26,7 @@ python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da
 | `reklame.csv` | oznake: `oznaka_id, lon, lat, slika_id, link` (jedan red po slici na kojoj se oznaka vidi) |
 | `kandidati/kandidati.csv` | preuzete slike i Mapillary okvir (`x1, y1, x2, y2` od 0 do 1) |
 | `ocjene.csv` | `datoteka, da/ne`, bez zaglavlja |
+| `granica_kantona.json` | granica Kantona Sarajevo, © OpenStreetMap saradnici, ODbL |
 
 Mapillary okviri su samo pomoć pri pregledu. Okviri za učenje i prepisi rade se ručno.
 
