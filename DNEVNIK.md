@@ -158,3 +158,14 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - **Slabost:** ista reklama može visjeti na dva mjesta u gradu, pa se isti plakat može pojaviti i u učenju i u provjeri.
 - **Druga dopuna skupa:** od 114 novih kandidata Petar je prihvatio 41. AI je izbacio 6 (pet nečitljivih i jedan
   skoro isti snimak). Skup ima 316 fotografija.
+
+### Ručni prepis (`prepisi.py`)
+- **Izabrano:** 60 od 75 slika iz provjere i 20 od 40 iz odabira, izvučeno nasumično sa stalnim sjemenom.
+- **Zašto nasumično:** kad bi se birale najčitljivije, OCR bi izgledao bolje nego što jeste.
+- **Zašto i odabir:** na tih 20 slika porede se OCR alati i jezički modeli. Na 60 iz provjere mjeri se samo
+  izabrani, pa rezultat nije namješten izborom.
+- **Razmatrano:** svih 75 slika iz provjere. Uzeto je 60 zbog vremena, a to je i najmanji broj iz zadatka.
+- **Pravila:** prepisuje se sve što se može pročitati, red po red, s velikim i malim slovima kao na bilbordu.
+  Nečitljivo se preskače i ne pogađa se. Kontakt su telefoni i web adrese.
+- **Kategorije:** hrana i piće, trgovina, auto, banke i osiguranje, telekom, nekretnine i gradnja, kultura i
+  događaji, politika, zdravlje i ljepota, obrazovanje, ostalo.

@@ -16,6 +16,7 @@ odbačeno i zašto. Mjesta označena s **[dopuniti]** popunjava Petar.
 | 2026-12-30 | Claude Code (Opus 5.6) | `originali.py`, bolji izbor slika u `kandidati.py`, veće područje u `mapillary_brojac.py` | [dopuniti] |
 | 2026-12-30 | Claude Code (Opus 5.6) | pregled svih 305 okvira, novi okviri na slikama 63, 83, 87, 185 i 198 iz `skup.csv` | [dopuniti] |
 | 2026-12-30 | Claude Code (Opus 5.6) | druga provjera skupa (izbačeno 34 + 7 slika), skripta `podjela.py` | [dopuniti] |
+| 2026-12-30 | Claude Code (Opus 5.6) | stranica za prepis `prepisi.py`, prijedlog kategorija | kategorije prihvaćene, izabrano 60 umjesto predloženih 75 slika |
 
 Ocjene u `ocjene.csv` daje Petar. AI je samo predložio ispravke, a mijenjaju se tek kad ih Petar potvrdi.
 Petar je ručno nacrtao okvire na svih 305 slika. Na pet slika iz tabele AI ih je zatim zamijenio novim.

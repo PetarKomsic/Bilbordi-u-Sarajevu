@@ -3,7 +3,7 @@
 KN210, projekat 2 (Uvod u vještačku inteligenciju, 2026/2027). Sistem na fotografiji pronađe
 bilbord, pročita tekst i izvuče ko se i šta reklamira.
 
-**Stanje:** fotografije su prikupljene i podijeljene, a okviri se završavaju. Mreža, OCR, jezički model i
+**Stanje:** fotografije su prikupljene, označene okvirima i podijeljene. U toku je ručni prepis teksta. Mreža, OCR, jezički model i
 aplikacija još ne postoje.
 
 ## Pokretanje
@@ -19,6 +19,7 @@ python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da
 
 `python originali.py` za slike iz `skup.csv` preuzima originale veće od 2048 piksela u `originali/`.
 `python okviri.py` je stranica za ručno crtanje okvira na slikama iz `skup.csv` (miš, točak, Enter, B).
+`python prepisi.py` je stranica za ručni prepis teksta i tačnih podataka (60 slika iz provjere, 20 iz odabira).
 `python podrucje.py` ispisuje koliko je slika za skup (Kanton Sarajevo, od 2019), a koliko u rezervi.
 `python pregled.py sporne` prikazuje samo slike iz `sporne.csv`, na kojima se dvije provjere razlikuju.
 `preuzmi_uzorak.py` je služio samo za prvi pregled 30 nasumičnih slika.
@@ -35,6 +36,7 @@ python pregled.py               # 3. ocjenjivanje: http://127.0.0.1:8000, D = da
 | `okviri.csv` | ručno nacrtani okviri: `datoteka, x1, y1, x2, y2` od 0 do 1 (nastaje u `okviri.py`) |
 | `izbaceno.csv` | slike naknadno izbačene iz skupa, s okvirima |
 | `podjela.csv` | u kojem je dijelu slika: `ucenje`, `odabir` ili `provjera` (nastaje u `podjela.py`) |
+| `prepisi.csv` | ručni prepisi: `datoteka, tekst, ko, sta, kategorija, kontakt, jezik` (nastaje u `prepisi.py`) |
 | `granica_kantona.json` | granica Kantona Sarajevo, © OpenStreetMap saradnici, ODbL |
 
 Mapillary okviri su samo pomoć pri pregledu. Okvire za učenje crtao je Petar, a pet ih je ispravio AI (vidi AI_BILJESKE.md). Prepisi se rade ručno.
