@@ -53,7 +53,7 @@ Sve datoteke su u folderu `podaci/`.
 | `prepis_redoslijed.csv`, `prepis_preskoceno.csv` | nasumičan redoslijed za prepis; preskočene i izbačene slike s razlogom |
 | `granica_kantona.json` | granica Kantona Sarajevo, © OpenStreetMap saradnici, ODbL |
 
-Mapillary okviri su samo pomoć pri pregledu. Okvire za učenje crtao je Petar, a pet ih je ispravio AI (vidi dokumenti/AI_BILJESKE.md).
+Mapillary okviri su samo pomoć pri pregledu. Okvire za učenje crtao sam ja, a pet ih je ispravio AI (vidi dokumenti/AI_BILJESKE.md).
 
 Fotografije nisu u repou zbog veličine. Svaka se može naći preko `slika_id`:
 `https://www.mapillary.com/app/?pKey=<slika_id>`. Autori su korisnici Mapillaryja, licenca CC BY-SA 4.0.

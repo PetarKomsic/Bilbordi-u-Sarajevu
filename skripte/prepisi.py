@@ -5,7 +5,7 @@
 Prepisuje se 60 slika iz provjere i 20 iz odabira. Redoslijed je nasumican i cuva se u prepis_redoslijed.csv.
 Umjesto preskocene ili izbacene slike dolazi sljedeca po redu. Isti bilbord se prepisuje jednom, dok ima drugih.
 Na 20 slika iz odabira biraju se OCR i jezicki model, a na 60 iz provjere mjeri se konacan rezultat.
-Prijedlozi iz prijedlozi_ai.csv (pisao ih AI) samo popune polja; vaze tek kad ih Petar pregleda i spremi.
+Prijedlozi iz prijedlozi_ai.csv (pisao ih AI) samo popune polja; vaze tek kad ih pregledam i spremim.
 Sve ide u prepisi.csv. Ctrl+Enter = spremi i dalje.
 """
 import csv

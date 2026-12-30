@@ -1,7 +1,7 @@
 # Dnevnik odluka
 
-Za svaku važnu odluku: šta je razmatrano, šta je izabrano i zašto, šta nije radilo.
-Mjesta označena s **[dopuniti]** popunjava Petar.
+Za svaku važnu odluku pišem šta sam razmatrao, šta sam izabrao i zašto, i šta nije radilo.
+Mjesta označena s **[dopuniti]** još trebam popuniti.
 
 ## 2026-12-26
 
@@ -14,7 +14,7 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
   u različitim godinama, pa statistika ne opisuje jedan trenutak.
 
 ### Preuzimanje oznaka po ćelijama
-- Područje je podijeljeno na ćelije od 0,05 stepeni. Ako je ćelija puna (2000 oznaka) ili server
+- Područje sam podijelio na ćelije od 0,05 stepeni. Ako je ćelija puna (2000 oznaka) ili server
   vrati grešku, dijeli se na četiri manje, najviše tri puta.
 
 ### Izbor kandidata
@@ -29,7 +29,7 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
   poderani i nečitljivi bilbordi.
 - **Zašto čitljivost:** s nečitljivog bilborda ne može se izvući ni ko se ni šta reklamira.
 - **Slabost:** skup je zato lakši od stvarnih fotografija, pa OCR rezultat važi za čitljive bilborde.
-- Kad je na slici više bilborda, označava se najveći.
+- Kad je na slici više bilborda, označavam najveći.
 
 ### Probnih 40 slika
 - Prvi pregled: 23 prihvaćene. Druga provjera, bez uvida u prvu: 20 da, 8 granično, 12 ne.
@@ -48,7 +48,7 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - **Zašto:** novije slike bolje opisuju današnje reklame i očekuje se bolji kvalitet, ali ih nema
   dovoljno za 300. Iz 2018. je od 11 ocijenjenih slika prihvaćeno samo nekoliko, a iz 2019. 12 od 17.
 - **Slabost:** novije nije uvijek bolje, mnoge slike iz 2024. su tamne. Skup miješa više godina.
-- Ranije preuzete starije slike i njihove ocjene nisu obrisane. U pregledu su na kraju, kao rezerva.
+- Ranije preuzete starije slike i njihove ocjene nisam obrisao. U pregledu su na kraju, kao rezerva.
 
 ### Isti bilbord samo jednom
 - **Izabrano:** oznaka bliža od 10 m već uzetoj se preskače.
@@ -60,16 +60,16 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - AI je po istim pravilima ocijenio svih 750 slika, bez uvida u `ocjene.csv`: 390 da, 360 ne.
   Izuzetak je prvih 40 slika, čije su ocjene ranije zajedno pregledane.
 - Gledao je uvećan izrez oko Mapillary okvira, pa je mogao propustiti drugi dobar bilbord na slici.
-- Oko 80 od tih 390 djeluje kao ponovljen bilbord, pa bi ostalo tek oko 300. Zato je cilj podignut na 950.
+- Oko 80 od tih 390 djeluje kao ponovljen bilbord, pa bi ostalo tek oko 300. Zato sam cilj podigao na 950.
 - Preuzimanje je stalo na 914: više nema slika iz Kantona od 2019. koje prolaze uslove veličine i razmaka.
 - AI je ocijenio i 164 nove. Ukupno: 471 da od 914, s ponovljenim bilbordima.
-- Konačnu ocjenu daje Petar.
+- Konačnu ocjenu dajem ja.
 
 ### Poređenje dvije provjere
-- Petar je prihvatio 293 od 914 slika, AI 471. Bez prvih 40 slažu se na 70% slika (kapa 0,41).
-- Prihvaćene 293 slike su oko 226 različitih bilborda (grupe je predložio AI, treba ih potvrditi).
+- Prihvatio sam 293 od 914 slika, a AI 471. Bez prvih 40 slažemo se na 70% slika (kapa 0,41).
+- Prihvaćene 293 slike su oko 226 različitih bilborda (grupe je predložio AI, trebam ih potvrditi).
 - Razlika je uglavnom u definiciji: AI je prihvatao i reklame na zidu, stubu i manjim tablama.
-- Sporne slike se ponovo gledaju s `python pregled.py sporne`. Odluke idu u `ocjene_sporne.csv`, a prve
+- Sporne slike ponovo gledam s `python pregled.py sporne`. Odluke idu u `ocjene_sporne.csv`, a prve
   ocjene ostaju sačuvane.
 
 ### Definicija bilborda
@@ -88,34 +88,34 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - U statistikama se ista reklama na istom bilbordu broji jednom.
 
 ### Stanje nakon spornih slika
-- Petar je pregledao svih 216 spornih: 34 su prešle iz ne u da, a 2 iz da u ne. Upisano u `ocjene.csv`.
+- Pregledao sam svih 216 spornih: 34 su prešle iz ne u da, a 2 iz da u ne. Upisao sam ih u `ocjene.csv`.
 - Skup ima 325 fotografija, oko 258 različitih bilborda: 167 iz 2019, 116 iz 2020-2022, 42 iz 2024-2025.
 - **Slabost:** oko polovine slika je iz 2019. Novijih na Mapillaryju nema više, a slikanje po Sarajevu
-  nije izvodivo. Rezultat na novijim slikama zato treba prikazati odvojeno.
+  mi tada nije bilo izvodivo. Rezultat na novijim slikama zato treba prikazati odvojeno.
 
 ### Konačan skup: 305 fotografija, 252 bilborda (`skup.csv`)
-- Izbačeno 8 slika koje krše pravila: ćirilica (243, 731), arapski tekst (433, 471), poderano (210, 220)
+- Izbacio sam 8 slika koje krše pravila: ćirilica (243, 731), arapski tekst (433, 471), poderano (210, 220)
   i nečitljivo (145, 587). Brojevi su redni brojevi u `kandidati.csv`.
 - Od slika istog bilborda snimljenih u razmaku do 0,5 s ostaje samo ona s većom reklamom (12 izbačeno).
   Razmak od 1 s i više ostaje, jer vozilo za to vrijeme promijeni ugao i udaljenost.
-- Kolona `bilbord` označava slike istog bilborda. Grupe je predložio AI po izgledu i udaljenosti, a treba
-  ih pregledati prije podjele na skupove.
+- Kolona `bilbord` označava slike istog bilborda. Grupe je predložio AI po izgledu i udaljenosti, a trebao
+  sam ih pregledati prije podjele na skupove.
 
 ### Šta ulazi u okvir
 - **Izabrano:** samo reklamna površina, bez stuba i nogu.
-- **U praksi:** tanki ram je na većini slika ušao u okvir, a na nekima nije. Crta se rukom, pa ivice
+- **U praksi:** tanki ram je na većini slika ušao u okvir, a na nekima nije. Crtam rukom, pa ivice
   odstupaju za nekoliko piksela. Kod malih bilborda to osjetnije utiče na preklapanje (IoU).
 - **Zašto:** stub ne nosi tekst, pa bi samo kvario izrez za OCR. Okvir je pravougaonik, pa kod bilborda
   snimljenog ukoso obuhvata sva četiri ugla reklame i nešto pozadine.
-- Ako je dio zaklonjen, okvir ide oko vidljivog obrisa. Kad je bilborda više, označava se najveći čitljiv.
-- **Alat:** `okviri.py`, crta se mišem. Mapillary okvir se vidi samo dok se drži M i nikad se ne sprema.
+- Ako je dio zaklonjen, okvir ide oko vidljivog obrisa. Kad je bilborda više, označavam najveći čitljiv.
+- **Alat:** `okviri.py`, crtam mišem. Mapillary okvir se vidi samo dok se drži M i nikad se ne sprema.
 
 ### Ćirilica
 - **Izabrano:** ne ulazi u skup, jer bi mijenjala rezultate: OCR bi morao čitati dva pisma.
 - **Slabost:** statistika jezika važi samo za reklame na latinici. To treba navesti u radu.
 
 ### Područje: prvo Kanton Sarajevo
-- **Izabrano:** koriste se slike iz Kantona Sarajevo. Istočno Sarajevo je rezerva ako ih ne bude 300.
+- **Izabrano:** koristim slike iz Kantona Sarajevo. Istočno Sarajevo je rezerva ako ih ne bude 300.
 - **Kako:** `podrucje.py` provjerava je li lokacija oznake unutar granice Kantona iz OpenStreetMapa.
   `kandidati.py` uzima samo Kanton, a `pregled.py` ranije slike izvan njega prikazuje na kraju. Unutra je 3808 od 4142 oznake.
 
@@ -124,27 +124,29 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 ### Kvalitet slika i dopuna prikupljanja
 - **Problem:** slike djeluju loše. Izmjereno na 305 slika: reklama je u sredini skupa široka oko 211 piksela
   i zauzima oko 12% širine slike. Na 30 slika je uža od 150 piksela, a na 46 okvir dodiruje ivicu slike.
-- **Originali:** do sada su preuzimane verzije od 2048 piksela. `originali.py` za slike iz skupa preuzima
-  original kad je veći. Okviri su od 0 do 1, pa se ne crtaju ponovo. Rezultat: [dopuniti nakon pokretanja]
+- **Originali:** do sada sam preuzimao verzije od 2048 piksela. `originali.py` za slike iz skupa preuzima
+  original kad je veći. Okviri su od 0 do 1, pa se ne crtaju ponovo. Rezultat: 245 od 316 slika ima
+  veći original.
 - **Bolji izbor u `kandidati.py`:** gledaju se sve slike oznake, a ne 8 nasumičnih. Veličina se mjeri u
   pikselima originala (prije je slika od 1280 računata kao da je 2048). Odsječene reklame se
   preskaču, a prednost imaju slike s boljom Mapillary ocjenom kvaliteta.
 - **Više slika:** isti bilbord smije ući po jednom za svaku godinu, a `mapillary_brojac.py` sada pokriva
-  cijeli Kanton, a ne samo grad. Rezultat: [dopuniti nakon pokretanja]
+  cijeli Kanton, a ne samo grad. Rezultat: 176 novih kandidata,
+  od kojih sam prihvatio 58.
 - **Razmatrano:** panorame od 360 stepeni. Nisu uzete, jer bi ih trebalo posebno ispravljati.
 
 ### Pregled okvira
-- Petar je nacrtao svih 305 okvira. AI ih je pregledao i na pet slika nacrtao nove: 63, 83, 87 i 185 su
+- Nacrtao sam svih 305 okvira. AI ih je pregledao i na pet slika nacrtao nove: 63, 83, 87 i 185 su
   obuhvatale dvije reklame, a na 198 nije bio označen najveći čitljiv bilbord.
-- **Koliko se okviri razlikuju:** na 8 nasumičnih slika AI je crtao bez uvida u Petrove okvire. Prosječno
+- **Koliko se okviri razlikuju:** na 8 nasumičnih slika AI je crtao bez uvida u moje okvire. Prosječno
   preklapanje (IoU) je 0,88, najmanje 0,77. Mapillary okviri na istim slikama imaju 0,86.
 - **Originali:** 216 od 305 slika ima veći original, većinom 3840x2160.
 - **Izbačene 34 slike:** glavni tekst nije čitljiv, zaklonjen je ili odsječen. Predložio je AI, uz pregled
-  originala gdje postoje, a Petar je potvrdio. Slike i njihovi okviri su u `izbaceno.csv`. Skup sada ima 271
+  originala gdje postoje, a ja sam potvrdio. Slike i njihovi okviri su u `izbaceno.csv`. Skup sada ima 271
   sliku, pa treba bar 29 novih. Redni brojevi u ovom odjeljku su iz `skup.csv` prije izbacivanja.
-- **Dopuna skupa:** od 62 novih kandidata Petar je prihvatio 17. Dodani su u `skup.csv`, koji sada ima
+- **Dopuna skupa:** od 62 nova kandidata prihvatio sam 17. Dodani su u `skup.csv`, koji sada ima
   288 slika. Dvije od njih su novi snimci bilborda koji je već u skupu (373 i 406), što je predložio AI.
-- **Druga provjera svih 288 slika:** AI je po dogovoru s Petrom izbacio još 7. Dvije su isti kadar s crvenog
+- **Druga provjera svih 288 slika:** AI je po dogovoru sa mnom izbacio još 7. Dvije su isti kadar s crvenog
   svjetla, jedna ima arapski tekst, jedna je poderana, a na tri se ne vidi glavni tekst. Ostaje 281.
 
 ### Podjela na učenje, odabir i provjeru (`podjela.py`)
@@ -156,7 +158,7 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - **Kako:** od 3000 nasumičnih podjela uzima se ona s najravnomjernijim godinama. Rezultat mreže se pri tome ne gleda.
 - **AI okviri:** pet slika na kojima je okvir nacrtao AI idu samo u učenje.
 - **Slabost:** ista reklama može visjeti na dva mjesta u gradu, pa se isti plakat može pojaviti i u učenju i u provjeri.
-- **Druga dopuna skupa:** od 114 novih kandidata Petar je prihvatio 41. AI je izbacio 6 (pet nečitljivih i jedan
+- **Druga dopuna skupa:** od 114 novih kandidata prihvatio sam 41. AI je izbacio 6 (pet nečitljivih i jedan
   skoro isti snimak). Skup ima 316 fotografija.
 
 ### Prepis (`prepisi.py`)
@@ -164,21 +166,21 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - **Zašto nasumično:** kad bi se birale najčitljivije, OCR bi izgledao bolje nego što jeste.
 - **Zašto i odabir:** na tih 20 slika porede se OCR alati i jezički modeli. Na 60 iz provjere mjeri se samo
   izabrani, pa rezultat nije namješten izborom.
-- **Razmatrano:** svih 75 slika iz provjere. Uzeto je 60 zbog vremena, a to je i najmanji broj iz zadatka.
+- **Razmatrano:** svih 75 slika iz provjere. Uzeo sam 60 zbog vremena, a to je i najmanji broj iz zadatka.
 - **Pravila:** prepisuje se sve što se može pročitati, red po red, s velikim i malim slovima kao na bilbordu.
   Nečitljivo se preskače i ne pogađa se. Kontakt su telefoni i web adrese.
 - **Kategorije:** hrana i piće, trgovina, auto, banke i osiguranje, telekom, nekretnine i gradnja, kultura i
   događaji, politika, zdravlje i ljepota, obrazovanje, ostalo.
+- **Iste stvari, ista kategorija:** namještaj je trgovina, laminat je nekretnine i gradnja, a TV emisije i prenosi
+  su kultura i događaji. Prije toga je ista reklama za Elgrad bila u dvije kategorije.
 - **Isti bilbord se prepisuje jednom**, dok ima drugih, da jedna reklama ne utiče više puta na rezultat.
-- **Izmjene tokom prepisa:** Petar je izbacio dvije slike iz provjere na kojima se tekst ne može pročitati. To je
+- **Izmjene tokom prepisa:** izbacio sam dvije slike iz provjere na kojima se tekst ne može pročitati. To je
   isto pravilo čitljivosti kao i ranije, a mreža i OCR tada još nisu bili pokrenuti. Skup ima 314 slika:
   201 za učenje, 40 za odabir i 73 za provjeru. Preskočene slike i razlozi su u `prepis_preskoceno.csv`.
 
 ### Područje je Kanton, a ne samo grad
 - Od 316 slika, 16 je izvan pravougaonika kojim je prvo bio obuhvaćen grad (18,25-18,50 E, 43,80-43,90 N), npr.
   restoran Bijambare. Sve su unutar granice Kantona Sarajevo. Statistike zato važe za Kanton i to treba navesti u radu.
-- **Iste stvari, ista kategorija:** namještaj je trgovina, laminat je nekretnine i gradnja, a TV emisije i prenosi
-  su kultura i događaji. Prije toga je ista reklama za Elgrad bila u dvije kategorije.
 
 ### Folderi
-- Skripte su u `skripte/`, a podaci u `podaci/`. Skripte se pokreću iz glavnog foldera, npr. `python skripte/okviri.py`.
+- Skripte sam stavio u `skripte/`, a podatke u `podaci/`. Skripte se pokreću iz glavnog foldera, npr. `python skripte/okviri.py`.
