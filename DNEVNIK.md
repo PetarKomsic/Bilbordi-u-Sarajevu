@@ -118,3 +118,43 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - **Izabrano:** koriste se slike iz Kantona Sarajevo. Istočno Sarajevo je rezerva ako ih ne bude 300.
 - **Kako:** `podrucje.py` provjerava je li lokacija oznake unutar granice Kantona iz OpenStreetMapa.
   `kandidati.py` uzima samo Kanton, a `pregled.py` ranije slike izvan njega prikazuje na kraju. Unutra je 3808 od 4142 oznake.
+
+## 2026-12-30
+
+### Kvalitet slika i dopuna prikupljanja
+- **Problem:** slike djeluju loše. Izmjereno na 305 slika: reklama je u sredini skupa široka oko 211 piksela
+  i zauzima oko 12% širine slike. Na 30 slika je uža od 150 piksela, a na 46 okvir dodiruje ivicu slike.
+- **Originali:** do sada su preuzimane verzije od 2048 piksela. `originali.py` za slike iz skupa preuzima
+  original kad je veći. Okviri su od 0 do 1, pa se ne crtaju ponovo. Rezultat: [dopuniti nakon pokretanja]
+- **Bolji izbor u `kandidati.py`:** gledaju se sve slike oznake, a ne 8 nasumičnih. Veličina se mjeri u
+  pikselima originala (prije je slika od 1280 računata kao da je 2048). Odsječene reklame se
+  preskaču, a prednost imaju slike s boljom Mapillary ocjenom kvaliteta.
+- **Više slika:** isti bilbord smije ući po jednom za svaku godinu, a `mapillary_brojac.py` sada pokriva
+  cijeli Kanton, a ne samo grad. Rezultat: [dopuniti nakon pokretanja]
+- **Razmatrano:** panorame od 360 stepeni. Nisu uzete, jer bi ih trebalo posebno ispravljati.
+
+### Pregled okvira
+- Petar je nacrtao svih 305 okvira. AI ih je pregledao i na pet slika nacrtao nove: 63, 83, 87 i 185 su
+  obuhvatale dvije reklame, a na 198 nije bio označen najveći čitljiv bilbord.
+- **Koliko se okviri razlikuju:** na 8 nasumičnih slika AI je crtao bez uvida u Petrove okvire. Prosječno
+  preklapanje (IoU) je 0,88, najmanje 0,77. Mapillary okviri na istim slikama imaju 0,86.
+- **Originali:** 216 od 305 slika ima veći original, većinom 3840x2160.
+- **Izbačene 34 slike:** glavni tekst nije čitljiv, zaklonjen je ili odsječen. Predložio je AI, uz pregled
+  originala gdje postoje, a Petar je potvrdio. Slike i njihovi okviri su u `izbaceno.csv`. Skup sada ima 271
+  sliku, pa treba bar 29 novih. Redni brojevi u ovom odjeljku su iz `skup.csv` prije izbacivanja.
+- **Dopuna skupa:** od 62 novih kandidata Petar je prihvatio 17. Dodani su u `skup.csv`, koji sada ima
+  288 slika. Dvije od njih su novi snimci bilborda koji je već u skupu (373 i 406), što je predložio AI.
+- **Druga provjera svih 288 slika:** AI je po dogovoru s Petrom izbacio još 7. Dvije su isti kadar s crvenog
+  svjetla, jedna ima arapski tekst, jedna je poderana, a na tri se ne vidi glavni tekst. Ostaje 281.
+
+### Podjela na učenje, odabir i provjeru (`podjela.py`)
+- **Izabrano:** oko 62% za učenje, 13% za odabir i 25% za provjeru. Konačno: 201 za učenje, 40 za odabir i 75 za provjeru.
+- **Zašto tri dijela:** na "odabiru" se bira kad stati s učenjem i koje su postavke najbolje. Kad bi se to
+  biralo na skupu za provjeru, rezultat bi bio bolji nego u stvarnoj upotrebi.
+- **Zašto je poštena:** sve slike bliže od 80 m idu u isti dio, jer su oznake istog bilborda bile udaljene do
+  72 m. Mreža tako na provjeri ne vidi ni bilbord ni ulicu iz učenja.
+- **Kako:** od 3000 nasumičnih podjela uzima se ona s najravnomjernijim godinama. Rezultat mreže se pri tome ne gleda.
+- **AI okviri:** pet slika na kojima je okvir nacrtao AI idu samo u učenje.
+- **Slabost:** ista reklama može visjeti na dva mjesta u gradu, pa se isti plakat može pojaviti i u učenju i u provjeri.
+- **Druga dopuna skupa:** od 114 novih kandidata Petar je prihvatio 41. AI je izbacio 6 (pet nečitljivih i jedan
+  skoro isti snimak). Skup ima 316 fotografija.

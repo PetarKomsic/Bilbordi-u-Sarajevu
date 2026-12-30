@@ -13,6 +13,10 @@ odbačeno i zašto. Mjesta označena s **[dopuniti]** popunjava Petar.
 | 2026-12-26 | Claude Code (Opus 5.6) | zaštita servera u `pregled.py`, `podrucje.py` i redoslijed slika po području | [dopuniti] |
 | 2026-12-26 | Claude Code (Opus 5.6) | druga provjera slika za skup (`ocjene_ai.csv`), grupisanje ponovljenih bilborda | 70% slaganja; o spornim slikama odlučuje Petar |
 | 2026-12-26 | Claude Code (Opus 5.6) | stranica za crtanje `okviri.py`, izbacivanje skoro istih snimaka | [dopuniti] |
+| 2026-12-30 | Claude Code (Opus 5.6) | `originali.py`, bolji izbor slika u `kandidati.py`, veće područje u `mapillary_brojac.py` | [dopuniti] |
+| 2026-12-30 | Claude Code (Opus 5.6) | pregled svih 305 okvira, novi okviri na slikama 63, 83, 87, 185 i 198 iz `skup.csv` | [dopuniti] |
+| 2026-12-30 | Claude Code (Opus 5.6) | druga provjera skupa (izbačeno 34 + 7 slika), skripta `podjela.py` | [dopuniti] |
 
 Ocjene u `ocjene.csv` daje Petar. AI je samo predložio ispravke, a mijenjaju se tek kad ih Petar potvrdi.
-Okvire i prepise Petar radi ručno.
+Petar je ručno nacrtao okvire na svih 305 slika. Na pet slika iz tabele AI ih je zatim zamijenio novim.
+Prepise Petar radi ručno.
