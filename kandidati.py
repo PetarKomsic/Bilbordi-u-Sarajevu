@@ -2,8 +2,10 @@
 
     python kandidati.py        (40 kandidata)
     python kandidati.py 600    (ukupno 600, nastavlja gdje je stao)
+    python kandidati.py 600 2022    (isto, ali preskace godine novije od 2022)
 
 Ide od najnovije godine prema starijim. Broje se samo slike koje smiju u skup (podrucje.py).
+Isti bilbord moze uci po jednom za svaku godinu, jer je na njemu tada obicno druga reklama.
 """
 import base64
 import csv
@@ -11,6 +13,7 @@ import json
 import math
 import os
 import random
+import socket
 import sys
 import time
 import urllib.parse
@@ -19,9 +22,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 from podrucje import dozvoljene
 
-MIN_SIRINA, MIN_VISINA = 150, 80  # velicina reklame u pikselima na slici sirine 2048
+MIN_SIRINA, MIN_VISINA = 200, 100  # velicina reklame u stvarnim pikselima originala
+MIN_UDIO = 0.07                   # reklama zauzima bar 7% sirine slike, inace je mreza tesko vidi
+IVICA = 0.005                     # okvir blize ivici slike znaci da je reklama odsjecena
 NITI = 8                          # koliko oznaka se obradjuje odjednom
-PO_OZNACI = 8                     # koliko slika iste oznake se isproba u jednoj godini
 RAZMAK = 10                       # metara; blize oznake smatramo istim bilbordom
 POLJA = ["datoteka", "slika_id", "oznaka_id", "x1", "y1", "x2", "y2"]
 CSV = "kandidati/kandidati.csv"
@@ -31,7 +35,7 @@ def api(putanja, token, polja):
     parametri = urllib.parse.urlencode({"access_token": token, "fields": polja})
     for pokusaj in range(3):
         try:
-            with urllib.request.urlopen(f"https://graph.mapillary.com/{putanja}?{parametri}", timeout=60) as o:
+            with urllib.request.urlopen(f"https://graph.mapillary.com/{putanja}?{parametri}", timeout=20) as o:
                 return json.load(o)
         except OSError:
             if pokusaj == 2:
@@ -110,24 +114,28 @@ def okvir(geometrija):
 
 
 def najbolja_slika(idjevi, token):
+    """Od svih slika jedne oznake bira onu s najvecom reklamom, uz prednost kvalitetnijim slikama."""
     najbolja = None
-    for sid in random.sample(idjevi, min(PO_OZNACI, len(idjevi))):
+    for sid in idjevi:
         try:
-            slika = api(sid, token, "thumb_2048_url,is_pano,width,height,detections.value,detections.geometry")
+            slika = api(sid, token, "thumb_2048_url,is_pano,width,height,quality_score,"
+                        "detections.value,detections.geometry")
             if slika.get("is_pano"):
                 continue
-            omjer = slika["height"] / slika["width"]
-            sirina = 2048 if omjer <= 1 else 2048 / omjer
+            kvalitet = slika.get("quality_score")
+            if kvalitet is None:
+                kvalitet = 0.5  # Mapillary nema ocjenu za svaku sliku
             for d in slika.get("detections", {}).get("data", []):
                 if d["value"] != "object--sign--advertisement":
                     continue
                 o = okvir(d["geometry"])
-                if not o:
+                if not o or min(o) < IVICA or max(o) > 1 - IVICA or o[2] - o[0] < MIN_UDIO:
                     continue
-                w = (o[2] - o[0]) * sirina
-                h = (o[3] - o[1]) * sirina * omjer
-                if w >= MIN_SIRINA and h >= MIN_VISINA and (not najbolja or w * h > najbolja[0]):
-                    najbolja = (w * h, sid, o, slika["thumb_2048_url"])
+                w = (o[2] - o[0]) * slika["width"]
+                h = (o[3] - o[1]) * slika["height"]
+                bodovi = w * h * kvalitet
+                if w >= MIN_SIRINA and h >= MIN_VISINA and (not najbolja or bodovi > najbolja[0]):
+                    najbolja = (bodovi, sid, o, slika["thumb_2048_url"])
         except (OSError, KeyError) as greska:
             print(f"  {sid}: {greska}")
     return najbolja
@@ -138,6 +146,8 @@ def main():
     if not token:
         sys.exit("Postavi MLY_TOKEN.")
     cilj = int(sys.argv[1]) if len(sys.argv) > 1 else 40
+    do_godine = int(sys.argv[2]) if len(sys.argv) > 2 else 9999
+    socket.setdefaulttimeout(20)  # vazi i za preuzimanje slike, koje inace nema ogranicenje
 
     skup = dozvoljene()
     mjesto, slike_oznake = {}, {}
@@ -151,14 +161,15 @@ def main():
         with open(CSV, encoding="utf-8") as f:
             gotovi = list(csv.DictReader(f))
     slike = {r["slika_id"] for r in gotovi}
-    zauzeta = [mjesto[r["oznaka_id"]] for r in gotovi if (r["oznaka_id"], r["slika_id"]) in skup]
+    zauzeta = [skup[r["oznaka_id"], r["slika_id"]] for r in gotovi if (r["oznaka_id"], r["slika_id"]) in skup]
 
-    def slobodna(oid):
-        return all(udaljenost(mjesto[oid], m) >= RAZMAK for m in zauzeta)
+    def slobodna(godina, oid):
+        return all(g != godina or udaljenost(mjesto[oid], (lon, lat)) >= RAZMAK for g, lon, lat in zauzeta)
 
     random.seed(3)
     red = sorted(slike_oznake)
     random.shuffle(red)
+    red = [par for par in red if par[0] <= do_godine]
     red.sort(key=lambda par: -par[0])  # najnovija godina prva, unutar godine slucajno
 
     with open(CSV, "a", newline="", encoding="utf-8") as f, ThreadPoolExecutor(NITI) as bazen:
@@ -169,12 +180,14 @@ def main():
             grupa = []
             while red and len(grupa) < NITI:
                 par = red.pop(0)
-                if slobodna(par[1]):
+                if slobodna(*par):
                     grupa.append(par)
+            if grupa:
+                print(f"  trazim: godina {grupa[0][0]}, ostalo oznaka {len(red) + len(grupa)}", flush=True)
             rezultati = bazen.map(
                 lambda par: najbolja_slika([x for x in slike_oznake[par] if x not in slike], token), grupa)
             for (godina, oid), n in zip(grupa, rezultati):
-                if len(zauzeta) >= cilj or not n or n[1] in slike or not slobodna(oid):
+                if len(zauzeta) >= cilj or not n or n[1] in slike or not slobodna(godina, oid):
                     continue
                 _, sid, o, url = n
                 datoteka = f"{sid}.jpg"
@@ -186,7 +199,7 @@ def main():
                 pisac.writerow(dict(zip(POLJA, [datoteka, sid, oid, *[f"{v:.4f}" for v in o]])))
                 f.flush()
                 slike.add(sid)
-                zauzeta.append(mjesto[oid])
+                zauzeta.append((godina, *mjesto[oid]))
                 print(f"{len(zauzeta)}/{cilj} ({godina})", flush=True)
 
 

@@ -1,4 +1,4 @@
-"""Broji reklamne oznake koje je Mapillary prepoznao u Sarajevu.
+"""Broji reklamne oznake koje je Mapillary prepoznao u Kantonu Sarajevo i okolini.
 
 Pokretanje:
     export MLY_TOKEN="tvoj_token"
@@ -16,8 +16,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-# Okvir oko Sarajeva: zapad, jug, istok, sjever
-ZAPAD, JUG, ISTOK, SJEVER = 18.25, 43.80, 18.50, 43.90
+# Okvir oko cijelog Kantona Sarajevo: zapad, jug, istok, sjever. Tacnu granicu provjerava podrucje.py.
+ZAPAD, JUG, ISTOK, SJEVER = 18.00, 43.55, 18.65, 44.15
 KORAK = 0.05  # API trazi male okvire, pa grad dijelimo na celije
 LIMIT = 2000
 neuspjele = []
@@ -112,10 +112,16 @@ def main():
         for dio in bazen.map(lambda i: datumi(idjevi[i:i + 50], token), range(0, len(idjevi), 50)):
             datum.update(dio)
 
+    redovi = [red + [datum.get(red[3], "")] for red in redovi]
+    if os.path.exists("reklame.csv"):  # zadrzi i ranije oznake, jer su neke slike vec u skupu
+        ima = {(red[0], red[3]) for red in redovi}
+        with open("reklame.csv", encoding="utf-8") as f:
+            redovi += [r for r in list(csv.reader(f))[1:] if (r[0], r[3]) not in ima]
+
     with open("reklame.csv", "w", newline="", encoding="utf-8") as f:
         pisac = csv.writer(f)
         pisac.writerow(["oznaka_id", "lon", "lat", "slika_id", "link", "captured_at"])
-        pisac.writerows(red + [datum.get(red[3], "")] for red in redovi)
+        pisac.writerows(redovi)
 
     if neuspjele:
         print(f"Nepotpuno: {len(neuspjele)} malih celija nije ucitano.")
