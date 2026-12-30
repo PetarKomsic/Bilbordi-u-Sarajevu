@@ -1,6 +1,6 @@
 """Za slike iz skup.csv preuzima originale vece od 2048 piksela u folder originali.
 
-    python originali.py    (moze se prekinuti, nastavlja gdje je stao)
+    python skripte/originali.py    (moze se prekinuti, nastavlja gdje je stao)
 
 Slike u folderu kandidati se ne mijenjaju. Okviri su od 0 do 1, pa vaze i za original.
 """
@@ -17,7 +17,7 @@ from kandidati import NITI, api
 
 def preuzmi(datoteka, token):
     """Vraca sta se desilo sa slikom: preuzeto, nema veceg, drugi omjer ili greska."""
-    cilj = f"originali/{datoteka}"
+    cilj = f"slike/originali/{datoteka}"
     if os.path.exists(cilj):
         return "preuzeto"
     try:
@@ -25,7 +25,7 @@ def preuzmi(datoteka, token):
         if max(slika["width"], slika["height"]) <= 2048:
             return "nema veceg"
         urllib.request.urlretrieve(slika["thumb_original_url"], cilj + ".dio")
-        with Image.open(cilj + ".dio") as nova, Image.open(f"kandidati/{datoteka}") as stara:
+        with Image.open(cilj + ".dio") as nova, Image.open(f"slike/kandidati/{datoteka}") as stara:
             if abs(nova.width / nova.height - stara.width / stara.height) > 0.01:
                 return "drugi omjer"  # okvir ne bi pao na isto mjesto
         os.replace(cilj + ".dio", cilj)  # tek cijela slika dobija pravo ime
@@ -42,9 +42,9 @@ def main():
     token = os.environ.get("MLY_TOKEN")
     if not token:
         sys.exit("Postavi MLY_TOKEN.")
-    with open("skup.csv", encoding="utf-8") as f:
+    with open("podaci/skup.csv", encoding="utf-8") as f:
         datoteke = [r["datoteka"] for r in csv.DictReader(f)]
-    os.makedirs("originali", exist_ok=True)
+    os.makedirs("slike/originali", exist_ok=True)
     with ThreadPoolExecutor(NITI) as bazen:
         ishodi = []
         for ishod in bazen.map(lambda d: preuzmi(d, token), datoteke):

@@ -1,7 +1,7 @@
 """Preuzme po jednu sliku za 30 nasumicnih reklamnih oznaka iz reklame.csv.
 
 Pokretanje (MLY_TOKEN mora biti postavljen):
-    python preuzmi_uzorak.py
+    python skripte/preuzmi_uzorak.py
 """
 import csv
 import json
@@ -26,14 +26,14 @@ def main():
         sys.exit("Postavi MLY_TOKEN.")
 
     oznake = {}
-    with open("reklame.csv", encoding="utf-8") as f:
+    with open("podaci/reklame.csv", encoding="utf-8") as f:
         for red in csv.DictReader(f):
             oznake.setdefault(red["oznaka_id"], []).append(red["slika_id"])
 
     random.seed(2)
     redoslijed = sorted(oznake)
     random.shuffle(redoslijed)
-    os.makedirs("uzorak_slike", exist_ok=True)
+    os.makedirs("slike/uzorak", exist_ok=True)
     preuzete = set()
 
     for oid in redoslijed:
@@ -48,7 +48,7 @@ def main():
                 if podaci.get("is_pano"):
                     continue
                 urllib.request.urlretrieve(podaci["thumb_2048_url"],
-                                           f"uzorak_slike/{len(preuzete) + 1:02d}_{sid}.jpg")
+                                           f"slike/uzorak/{len(preuzete) + 1:02d}_{sid}.jpg")
             except (OSError, KeyError) as greska:
                 print(f"{sid}: {greska}")
                 continue
@@ -56,7 +56,7 @@ def main():
             print(f"{len(preuzete)}/{BROJ}", flush=True)
             break
 
-    print(f"Preuzeto {len(preuzete)} slika u folder uzorak_slike")
+    print(f"Preuzeto {len(preuzete)} slika u folder slike/uzorak")
 
 
 if __name__ == "__main__":

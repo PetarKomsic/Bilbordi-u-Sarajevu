@@ -1,6 +1,7 @@
 """Rucno crtanje okvira oko bilborda na slikama iz skup.csv.
 
-    python okviri.py    pa otvori http://127.0.0.1:8000
+    python skripte/okviri.py                pa otvori http://127.0.0.1:8000
+    python skripte/okviri.py 123.jpg ...    samo te slike, za popravku okvira
 
 Mis: povuci pravougaonik. Tocak: uvecaj ili umanji. Enter = spremi i dalje, B = nazad.
 Drzi M = pokazi koji je bilbord Mapillary oznacio (samo pomoc, ne sprema se).
@@ -9,6 +10,7 @@ Okviri idu u okviri.csv kao x1,y1,x2,y2 od 0 do 1 (dio sirine i visine slike).
 import csv
 import json
 import os
+import sys
 from http.server import HTTPServer
 
 from pregled import Server
@@ -38,7 +40,7 @@ function napisi(t){
 }
 function prikazi(){
   okvir=pocetak=null; napisi(); crtaj();
-  if(i<lista.length){okvir=okviri[lista[i].datoteka]||null; slika.src="kandidati/"+lista[i].datoteka}
+  if(i<lista.length){okvir=okviri[lista[i].datoteka]||null; slika.src="slike/kandidati/"+lista[i].datoteka}
 }
 slika.onload=()=>{
   platno.width=innerWidth; platno.height=innerHeight-info.offsetHeight;
@@ -75,7 +77,7 @@ addEventListener("keydown",async e=>{
 addEventListener("keyup",e=>{if(e.key.toLowerCase()==="m"){pomoc=false;crtaj()}});
 fetch("podaci").then(r=>r.json()).then(p=>{
   lista=p.lista; okviri=p.okviri;
-  while(i<lista.length&&okviri[lista[i].datoteka])i++;
+  while(!p.popravka&&i<lista.length&&okviri[lista[i].datoteka])i++;
   prikazi();
 });
 </script>"""
@@ -91,7 +93,7 @@ def brojevi(red):
 
 
 def okviri():
-    return {d: brojevi(r) for d, r in ucitaj("okviri.csv").items()} if os.path.exists("okviri.csv") else {}
+    return {d: brojevi(r) for d, r in ucitaj("podaci/okviri.csv").items()} if os.path.exists("podaci/okviri.csv") else {}
 
 
 class Okviri(Server):
@@ -101,21 +103,22 @@ class Okviri(Server):
         elif self.path == "/":
             self.posalji(STRANICA, "text/html; charset=utf-8")
         else:
-            kandidati = ucitaj("kandidati/kandidati.csv")
-            lista = [{"datoteka": d, "pomoc": brojevi(kandidati[d])} for d in ucitaj("skup.csv")]
-            self.posalji(json.dumps({"lista": lista, "okviri": okviri()}), "application/json")
+            kandidati = ucitaj("podaci/kandidati.csv")
+            lista = [{"datoteka": d, "pomoc": brojevi(kandidati[d])} for d in ucitaj("podaci/skup.csv")
+                     if not sys.argv[1:] or d in sys.argv[1:]]
+            self.posalji(json.dumps({"lista": lista, "okviri": okviri(), "popravka": bool(sys.argv[1:])}), "application/json")
 
     def do_POST(self):
         if not self.nasa_stranica():
             self.send_error(403)
             return
         datoteka, x1, y1, x2, y2 = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-        if datoteka not in ucitaj("skup.csv") or not (0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
+        if datoteka not in ucitaj("podaci/skup.csv") or not (0 <= x1 < x2 <= 1 and 0 <= y1 < y2 <= 1):
             self.send_error(400)
             return
         svi = okviri()
         svi[datoteka] = [x1, y1, x2, y2]
-        with open("okviri.csv", "w", newline="", encoding="utf-8") as f:
+        with open("podaci/okviri.csv", "w", newline="", encoding="utf-8") as f:
             pisac = csv.writer(f)
             pisac.writerow(POLJA)
             pisac.writerows([d, *(f"{v:.5f}" for v in o)] for d, o in svi.items())

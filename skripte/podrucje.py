@@ -1,6 +1,6 @@
 """Odredjuje koje slike ulaze u skup: iz Kantona Sarajevo i snimljene od OD_GODINE.
 
-    python podrucje.py    (ispise koliko je slika za skup, a koliko u rezervi)
+    python skripte/podrucje.py    (ispise koliko je slika za skup, a koliko u rezervi)
 
 Granica je iz OpenStreetMapa (relacija 2528151), kao lista tacaka [lon, lat].
 """
@@ -21,9 +21,9 @@ def unutra(x, y, granica):
 
 def dozvoljene():
     """Vraca {(oznaka_id, slika_id): (godina, lon, lat)} za sve sto smije u skup."""
-    with open("granica_kantona.json", encoding="utf-8") as f:
+    with open("podaci/granica_kantona.json", encoding="utf-8") as f:
         granica = json.load(f)
-    with open("reklame.csv", encoding="utf-8") as f:
+    with open("podaci/reklame.csv", encoding="utf-8") as f:
         redovi = list(csv.DictReader(f))
     lokacije = {r["oznaka_id"]: (float(r["lon"]), float(r["lat"])) for r in redovi}
     kanton = {o for o, (lon, lat) in lokacije.items() if unutra(lon, lat, granica)}
@@ -35,9 +35,9 @@ if __name__ == "__main__":
     kvadrat = [[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]
     assert unutra(1, 1, kvadrat) and not unutra(3, 1, kvadrat) and not unutra(-1, 1, kvadrat)
     skup = dozvoljene()
-    with open("ocjene.csv", encoding="utf-8") as f:
+    with open("podaci/ocjene.csv", encoding="utf-8") as f:
         ocjene = dict(csv.reader(f))
-    with open("kandidati/kandidati.csv", encoding="utf-8") as f:
+    with open("podaci/kandidati.csv", encoding="utf-8") as f:
         slike = list(csv.DictReader(f))
     for ime, dio in (("Za skup", [s for s in slike if (s["oznaka_id"], s["slika_id"]) in skup]),
                      ("Rezerva", [s for s in slike if (s["oznaka_id"], s["slika_id"]) not in skup])):

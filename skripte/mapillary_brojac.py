@@ -2,7 +2,7 @@
 
 Pokretanje:
     export MLY_TOKEN="tvoj_token"
-    python mapillary_brojac.py
+    python skripte/mapillary_brojac.py
 """
 import csv
 import json
@@ -113,12 +113,12 @@ def main():
             datum.update(dio)
 
     redovi = [red + [datum.get(red[3], "")] for red in redovi]
-    if os.path.exists("reklame.csv"):  # zadrzi i ranije oznake, jer su neke slike vec u skupu
+    if os.path.exists("podaci/reklame.csv"):  # zadrzi i ranije oznake, jer su neke slike vec u skupu
         ima = {(red[0], red[3]) for red in redovi}
-        with open("reklame.csv", encoding="utf-8") as f:
+        with open("podaci/reklame.csv", encoding="utf-8") as f:
             redovi += [r for r in list(csv.reader(f))[1:] if (r[0], r[3]) not in ima]
 
-    with open("reklame.csv", "w", newline="", encoding="utf-8") as f:
+    with open("podaci/reklame.csv", "w", newline="", encoding="utf-8") as f:
         pisac = csv.writer(f)
         pisac.writerow(["oznaka_id", "lon", "lat", "slika_id", "link", "captured_at"])
         pisac.writerows(redovi)
@@ -129,7 +129,7 @@ def main():
     print(f"Razlicitih slika: {len(slike)}, bez datuma: {len(slike) - len(datum)}")
     random.seed(1)
     uzorak = random.sample(sorted(slike.values()), min(30, len(slike)))
-    with open("uzorak.txt", "w", encoding="utf-8") as f:
+    with open("podaci/uzorak.txt", "w", encoding="utf-8") as f:
         f.write("\n".join(uzorak) + "\n")
     print("Detalji su u reklame.csv, 30 linkova za provjeru u uzorak.txt")
 

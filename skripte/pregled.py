@@ -1,11 +1,11 @@
 """Pregled kandidata u browseru: D = da, N = ne, B = nazad.
 
-    python pregled.py    pa otvori http://127.0.0.1:8000
+    python skripte/pregled.py    pa otvori http://127.0.0.1:8000
 
 Prvo idu slike za skup, a stare i one izvan Kantona su na kraju kao rezerva.
 Ocjene se odmah spremaju u ocjene.csv.
 
-    python pregled.py sporne    prikazuje samo slike iz sporne.csv, a odluke sprema u ocjene_sporne.csv
+    python skripte/pregled.py sporne    prikazuje samo slike iz sporne.csv, a odluke sprema u ocjene_sporne.csv
 """
 import csv
 import json
@@ -17,7 +17,7 @@ from http.server import HTTPServer, SimpleHTTPRequestHandler
 from podrucje import dozvoljene
 
 SPORNE = sys.argv[1:] == ["sporne"]
-OCJENE = "ocjene_sporne.csv" if SPORNE else "ocjene.csv"
+OCJENE = "podaci/ocjene_sporne.csv" if SPORNE else "podaci/ocjene.csv"
 
 STRANICA = """<!doctype html><meta charset="utf-8"><title>Pregled</title>
 <style>body{margin:0;background:#111;color:#eee;font:18px sans-serif;text-align:center}
@@ -32,7 +32,7 @@ function prikazi(){
   okvir.hidden=false;
   const k=lista[i];
   info.textContent=`${i+1}/${lista.length} | da: ${da} | ${ocjene[k.datoteka]||""} | ${k.rezerva?"REZERVA (stara ili izvan Kantona) | ":""}${k.napomena?k.napomena+" | ":""}D = da, N = ne, B = nazad`;
-  slika.src="kandidati/"+k.datoteka;
+  slika.src="slike/kandidati/"+k.datoteka;
   Object.assign(kutija.style,{left:k.x1*100+"%",top:k.y1*100+"%",width:(k.x2-k.x1)*100+"%",height:(k.y2-k.y1)*100+"%"});
 }
 addEventListener("keydown",async e=>{
@@ -79,18 +79,18 @@ class Server(SimpleHTTPRequestHandler):
         elif self.path == "/":
             self.posalji(STRANICA, "text/html; charset=utf-8")
         elif self.path == "/podaci":
-            with open("kandidati/kandidati.csv", encoding="utf-8") as f:
+            with open("podaci/kandidati.csv", encoding="utf-8") as f:
                 lista = list(csv.DictReader(f))
             skup = dozvoljene()
             for k in lista:
                 k["rezerva"] = (k["oznaka_id"], k["slika_id"]) not in skup
             lista.sort(key=lambda k: k["rezerva"])  # rezerva ide na kraj
             if SPORNE:
-                with open("sporne.csv", encoding="utf-8") as f:
+                with open("podaci/sporne.csv", encoding="utf-8") as f:
                     napomene = dict(csv.reader(f))
                 lista = [k | {"napomena": napomene[k["datoteka"]]} for k in lista if k["datoteka"] in napomene]
             self.posalji(json.dumps({"lista": lista, "ocjene": ocjene()}), "application/json")
-        elif re.fullmatch(r"/kandidati/[0-9]+\.jpg", self.path):
+        elif re.fullmatch(r"/slike/kandidati/[0-9]+\.jpg", self.path):
             super().do_GET()
         else:
             self.send_error(404)

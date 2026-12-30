@@ -18,6 +18,8 @@ odbačeno i zašto. Mjesta označena s **[dopuniti]** popunjava Petar.
 | 2026-12-30 | Claude Code (Opus 5.6) | druga provjera skupa (izbačeno 34 + 7 slika), skripta `podjela.py` | [dopuniti] |
 | 2026-12-30 | Claude Code (Opus 5.6) | stranica za prepis `prepisi.py`, prijedlog kategorija | kategorije prihvaćene, izabrano 60 umjesto predloženih 75 slika |
 
+**Sve skripte za prikupljanje, pregled, podjelu, crtanje okvira i prepis napisao je AI (Claude Code), po
+Petrovim zahtjevima i odlukama.** To važi i za stranice `pregled.py`, `okviri.py` i `prepisi.py`.
+
 Ocjene u `ocjene.csv` daje Petar. AI je samo predložio ispravke, a mijenjaju se tek kad ih Petar potvrdi.
 Petar je ručno nacrtao okvire na svih 305 slika. Na pet slika iz tabele AI ih je zatim zamijenio novim.
-Prepise Petar radi ručno.

@@ -1,7 +1,7 @@
 """Dijeli skup.csv na ucenje, odabir i provjeru i upisuje podjela.csv.
 
-    python podjela.py             (samo ako podjela.csv jos ne postoji)
-    python podjela.py --ponovo    (nova podjela; ne koristiti nakon prvog ucenja mreze)
+    python skripte/podjela.py             (samo ako podjela.csv jos ne postoji)
+    python skripte/podjela.py --ponovo    (nova podjela; ne koristiti nakon prvog ucenja mreze)
 
 ucenje   - iz ovih slika mreza uci
 odabir   - na njima se bira kad stati s ucenjem i koje su postavke najbolje
@@ -65,11 +65,11 @@ def podijeli(slike, mjesto):
 
 
 def main():
-    if os.path.exists("podjela.csv") and sys.argv[1:] != ["--ponovo"]:
-        sys.exit("podjela.csv vec postoji. Za novu podjelu: python podjela.py --ponovo")
-    slike = ucitaj("skup.csv")
-    oznaka = {k["datoteka"]: k["oznaka_id"] for k in ucitaj("kandidati/kandidati.csv")}
-    tacka = {r["oznaka_id"]: (float(r["lon"]), float(r["lat"])) for r in ucitaj("reklame.csv")}
+    if os.path.exists("podaci/podjela.csv") and sys.argv[1:] != ["--ponovo"]:
+        sys.exit("podjela.csv vec postoji. Za novu podjelu: python skripte/podjela.py --ponovo")
+    slike = ucitaj("podaci/skup.csv")
+    oznaka = {k["datoteka"]: k["oznaka_id"] for k in ucitaj("podaci/kandidati.csv")}
+    tacka = {r["oznaka_id"]: (float(r["lon"]), float(r["lat"])) for r in ucitaj("podaci/reklame.csv")}
     lokacija = [tacka[oznaka[s["datoteka"]]] for s in slike]
     mjesto = mjesta(slike, lokacija)
     dijelovi = podijeli(slike, mjesto)
@@ -80,7 +80,7 @@ def main():
                 assert udaljenost(lokacija[i], lokacija[j]) >= RAZMAK
                 assert slike[i]["bilbord"] != slike[j]["bilbord"]
 
-    with open("podjela.csv", "w", newline="", encoding="utf-8") as f:
+    with open("podaci/podjela.csv", "w", newline="", encoding="utf-8") as f:
         pisac = csv.writer(f)
         pisac.writerow(["datoteka", "dio"])
         pisac.writerows(zip((s["datoteka"] for s in slike), dijelovi))

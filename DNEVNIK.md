@@ -159,7 +159,7 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
 - **Druga dopuna skupa:** od 114 novih kandidata Petar je prihvatio 41. AI je izbacio 6 (pet nečitljivih i jedan
   skoro isti snimak). Skup ima 316 fotografija.
 
-### Ručni prepis (`prepisi.py`)
+### Prepis (`prepisi.py`)
 - **Izabrano:** 60 od 75 slika iz provjere i 20 od 40 iz odabira, izvučeno nasumično sa stalnim sjemenom.
 - **Zašto nasumično:** kad bi se birale najčitljivije, OCR bi izgledao bolje nego što jeste.
 - **Zašto i odabir:** na tih 20 slika porede se OCR alati i jezički modeli. Na 60 iz provjere mjeri se samo
@@ -169,3 +169,16 @@ Mjesta označena s **[dopuniti]** popunjava Petar.
   Nečitljivo se preskače i ne pogađa se. Kontakt su telefoni i web adrese.
 - **Kategorije:** hrana i piće, trgovina, auto, banke i osiguranje, telekom, nekretnine i gradnja, kultura i
   događaji, politika, zdravlje i ljepota, obrazovanje, ostalo.
+- **Isti bilbord se prepisuje jednom**, dok ima drugih, da jedna reklama ne utiče više puta na rezultat.
+- **Izmjene tokom prepisa:** Petar je izbacio dvije slike iz provjere na kojima se tekst ne može pročitati. To je
+  isto pravilo čitljivosti kao i ranije, a mreža i OCR tada još nisu bili pokrenuti. Skup ima 314 slika:
+  201 za učenje, 40 za odabir i 73 za provjeru. Preskočene slike i razlozi su u `prepis_preskoceno.csv`.
+
+### Područje je Kanton, a ne samo grad
+- Od 316 slika, 16 je izvan pravougaonika kojim je prvo bio obuhvaćen grad (18,25-18,50 E, 43,80-43,90 N), npr.
+  restoran Bijambare. Sve su unutar granice Kantona Sarajevo. Statistike zato važe za Kanton i to treba navesti u radu.
+- **Iste stvari, ista kategorija:** namještaj je trgovina, laminat je nekretnine i gradnja, a TV emisije i prenosi
+  su kultura i događaji. Prije toga je ista reklama za Elgrad bila u dvije kategorije.
+
+### Folderi
+- Skripte su u `skripte/`, a podaci u `podaci/`. Skripte se pokreću iz glavnog foldera, npr. `python skripte/okviri.py`.

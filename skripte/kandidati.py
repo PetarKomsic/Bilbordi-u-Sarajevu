@@ -1,8 +1,8 @@
 """Bira slike na kojima je reklama dovoljno velika i preuzima ih u folder kandidati.
 
-    python kandidati.py        (40 kandidata)
-    python kandidati.py 600    (ukupno 600, nastavlja gdje je stao)
-    python kandidati.py 600 2022    (isto, ali preskace godine novije od 2022)
+    python skripte/kandidati.py        (40 kandidata)
+    python skripte/kandidati.py 600    (ukupno 600, nastavlja gdje je stao)
+    python skripte/kandidati.py 600 2022    (isto, ali preskace godine novije od 2022)
 
 Ide od najnovije godine prema starijim. Broje se samo slike koje smiju u skup (podrucje.py).
 Isti bilbord moze uci po jednom za svaku godinu, jer je na njemu tada obicno druga reklama.
@@ -28,7 +28,7 @@ IVICA = 0.005                     # okvir blize ivici slike znaci da je reklama 
 NITI = 8                          # koliko oznaka se obradjuje odjednom
 RAZMAK = 10                       # metara; blize oznake smatramo istim bilbordom
 POLJA = ["datoteka", "slika_id", "oznaka_id", "x1", "y1", "x2", "y2"]
-CSV = "kandidati/kandidati.csv"
+CSV = "podaci/kandidati.csv"
 
 
 def api(putanja, token, polja):
@@ -155,7 +155,7 @@ def main():
         mjesto[oid] = (lon, lat)
         slike_oznake.setdefault((godina, oid), []).append(sid)
 
-    os.makedirs("kandidati", exist_ok=True)
+    os.makedirs("slike/kandidati", exist_ok=True)
     gotovi = []
     if os.path.exists(CSV):
         with open(CSV, encoding="utf-8") as f:
@@ -192,7 +192,7 @@ def main():
                 _, sid, o, url = n
                 datoteka = f"{sid}.jpg"
                 try:
-                    urllib.request.urlretrieve(url, f"kandidati/{datoteka}")
+                    urllib.request.urlretrieve(url, f"slike/kandidati/{datoteka}")
                 except OSError as greska:
                     print(f"  {sid}: {greska}")
                     continue
