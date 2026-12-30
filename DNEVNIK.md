@@ -169,7 +169,8 @@ Mjesta označena s **[dopuniti]** još trebam popuniti.
 - **Razmatrano:** svih 75 slika iz provjere. Uzeo sam 60 zbog vremena, a to je i najmanji broj iz zadatka.
 - **Pravila:** prepisuje se sve što se može pročitati, red po red, s velikim i malim slovima kao na bilbordu.
   Nečitljivo se preskače i ne pogađa se. Kontakt su telefoni i web adrese.
-- **Kategorije:** hrana i piće, trgovina, auto, banke i osiguranje, telekom, nekretnine i gradnja, kultura i
+- **Ko je prepisivao:** dio slika prepisao sam ja, a za ostatak je prijedlog napisao AI, uz moju provjeru i ispravke.
+- **Kategorije (popis predložio AI, dogovorili smo se zajedno):** hrana i piće, trgovina, auto, banke i osiguranje, telekom, nekretnine i gradnja, kultura i
   događaji, politika, zdravlje i ljepota, obrazovanje, ostalo.
 - **Iste stvari, ista kategorija:** namještaj je trgovina, laminat je nekretnine i gradnja, a TV emisije i prenosi
   su kultura i događaji. Prije toga je ista reklama za Elgrad bila u dvije kategorije.

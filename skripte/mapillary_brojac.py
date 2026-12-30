@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 
 # Okvir oko cijelog Kantona Sarajevo: zapad, jug, istok, sjever. Tacnu granicu provjerava podrucje.py.
 ZAPAD, JUG, ISTOK, SJEVER = 18.00, 43.55, 18.65, 44.15
-KORAK = 0.05  # API trazi male okvire, pa grad dijelimo na celije
+KORAK = 0.05  # API trazi male okvire, pa se podrucje dijeli na celije
 LIMIT = 2000
 neuspjele = []
 

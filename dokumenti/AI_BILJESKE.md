@@ -7,7 +7,7 @@ odbačeno i zašto. Mjesta označena s **[dopuniti]** još trebam popuniti.
 |---|---|---|---|
 | 2026-12-26 | [dopuniti] | skripte `mapillary_brojac.py`, `preuzmi_uzorak.py`, `kandidati.py`, `pregled.py` | [dopuniti] |
 | 2026-12-26 | [dopuniti] | druga provjera probnih 40 slika | [dopuniti] |
-| 2026-12-26 | Claude Code (Opus 5.6) | `.gitignore`, README, početni DNEVNIK, poređenje ocjena i prijedlozi za sporne slike | prihvaćeno 22 → da, 26 i 28 → ne; odbijeno uključivanje ćirilice; 21 → da po Petrovom pravilu |
+| 2026-12-26 | Claude Code (Opus 5.6) | `.gitignore`, README, početni DNEVNIK, poređenje ocjena i prijedlozi za sporne slike | prihvaćeno 22 → da, 26 i 28 → ne; odbijeno uključivanje ćirilice; 21 → da po mom pravilu |
 | 2026-12-26 | Claude Code (Opus 5.6) | datum snimanja u `mapillary_brojac.py`, pregled po godinama i procjena granice | odlučio sam: najnovije prvo, isti bilbord samo jednom |
 | 2026-12-26 | Claude Code (Opus 5.6) | novi redoslijed i razmak od 10 m u `kandidati.py` | [dopuniti] |
 | 2026-12-26 | Claude Code (Opus 5.6) | zaštita servera u `pregled.py`, `podrucje.py` i redoslijed slika po području | [dopuniti] |
@@ -16,7 +16,7 @@ odbačeno i zašto. Mjesta označena s **[dopuniti]** još trebam popuniti.
 | 2026-12-30 | Claude Code (Opus 5.6) | `originali.py`, bolji izbor slika u `kandidati.py`, veće područje u `mapillary_brojac.py` | [dopuniti] |
 | 2026-12-30 | Claude Code (Opus 5.6) | pregled svih 305 okvira, novi okviri na slikama 63, 83, 87, 185 i 198 iz `skup.csv` | [dopuniti] |
 | 2026-12-30 | Claude Code (Opus 5.6) | druga provjera skupa (izbačeno 34 + 7 slika), skripta `podjela.py` | [dopuniti] |
-| 2026-12-30 | Claude Code (Opus 5.6) | stranica za prepis `prepisi.py`, prijedlog kategorija | kategorije prihvaćene, izabrano 60 umjesto predloženih 75 slika |
+| 2026-12-30 | Claude Code (Opus 5.6) | stranica za prepis `prepisi.py`, prijedlog kategorija i dijela prepisa | kategorije smo dogovorili zajedno; prijedloge prepisa sam provjerio i ispravio; izabrano 60 umjesto predloženih 75 slika |
 
 **Sve skripte za prikupljanje, pregled, podjelu, crtanje okvira i prepis napisao je AI (Claude Code), po
 mojim zahtjevima i odlukama.** To važi i za stranice `pregled.py`, `okviri.py` i `prepisi.py`.

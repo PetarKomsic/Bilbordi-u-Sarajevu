@@ -26,7 +26,7 @@ MIN_SIRINA, MIN_VISINA = 200, 100  # velicina reklame u stvarnim pikselima origi
 MIN_UDIO = 0.07                   # reklama zauzima bar 7% sirine slike, inace je mreza tesko vidi
 IVICA = 0.005                     # okvir blize ivici slike znaci da je reklama odsjecena
 NITI = 8                          # koliko oznaka se obradjuje odjednom
-RAZMAK = 10                       # metara; blize oznake smatramo istim bilbordom
+RAZMAK = 10                       # metara; blize oznake se vode kao isti bilbord
 POLJA = ["datoteka", "slika_id", "oznaka_id", "x1", "y1", "x2", "y2"]
 CSV = "podaci/kandidati.csv"
 
