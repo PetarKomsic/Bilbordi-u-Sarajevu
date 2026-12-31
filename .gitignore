@@ -11,3 +11,6 @@ KN210-*.pdf
 
 __pycache__/
 .venv/
+
+# Postavke PyCharma
+.idea/
