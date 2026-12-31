@@ -3,7 +3,7 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 from podaci import Bilbordi, KORIJEN
 from model import Mreza
-
+import random
 
 def nadji_polje(okviri, redova, kolona):
     """Za svaki okvir vraća red i kolonu polja u kojem je sredina bilborda."""
@@ -73,6 +73,7 @@ def ocijeni(mreza, ucitavac, uredjaj):
 def uci(epoha = 25):
     uredjaj = "cuda"
     torch.manual_seed(0)
+    random.seed(0)
     ucenje = DataLoader(Bilbordi("ucenje"), batch_size=8, shuffle=True)
     odabir = DataLoader(Bilbordi("odabir"), batch_size=8, shuffle=False)
     mreza = Mreza().to(uredjaj)

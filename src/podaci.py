@@ -4,6 +4,9 @@ import numpy as np
 import torch
 import csv
 from torch.utils.data import Dataset
+import math
+import random
+
 
 SIRINA = 512
 VISINA = 288
@@ -36,8 +39,39 @@ def nadji_sliku(ime):
         return putanja
     return KORIJEN / "slike" / "kandidati" / ime
 
+def promijeni_boje(slika):
+    """Nasumicna ekspozicija, kontrast i balans bijele."""
+    blende = random.uniform(-1,1)
+    kontrast = random.uniform(0.8, 1.2)
+    toplina = random.uniform(-0.1, 0.1)
+    slika = slika / 255
+    slika = slika * 2 ** (blende / 2.2)
+    slika = (slika - 0.5) * kontrast + 0.5
+    slika = slika * [1 + toplina, 1, 1 - toplina]
+    return (slika * 255).clip(0, 255).astype(np.uint8)
+
+def prosiri(slika, okvir):
+    """Nasumicno ogledalo, izrez i svjetlina. Bilbord uvijek ostaje cijeli"""
+    x1, y1, x2, y2 = okvir
+    if random.random() < 0.5:
+        slika = slika[:, ::-1]
+        x1,x2 = 1 - x2, 1- x1
+    lijevo = int(min(random.uniform(0,0.35), x1) * SIRINA)
+    gore = int(min(random.uniform(0, 0.35), y1) * VISINA)
+    desno = math.ceil(max(1 - random.uniform(0, 0.35), x2) * SIRINA)
+    dole = math.ceil(max(1 - random.uniform(0, 0.35), y2) * VISINA)
+
+    izrez = Image.fromarray(slika[gore:dole, lijevo:desno])
+    slika = np.array(izrez.resize((SIRINA,VISINA)))
+    x1 = (x1 * SIRINA - lijevo) / (desno - lijevo)
+    x2 = (x2 * SIRINA - lijevo) / (desno - lijevo)
+    y1 = (y1 * VISINA - gore) / (dole - gore)
+    y2 = (y2 * VISINA - gore) / (dole - gore)
+    return promijeni_boje(slika), [x1, y1, x2, y2]
+
 class Bilbordi(Dataset):
     def __init__(self,dio):
+        self.dio = dio
         self.imena = []
         with open(KORIJEN / "podaci" / "podjela.csv") as fajl:
             for red in csv.DictReader(fajl):
@@ -52,10 +86,11 @@ class Bilbordi(Dataset):
         return len(self.imena)
 
     def __getitem__(self, i):
-        ime = self.imena[i]
-        tenzor = u_tenzor(self.slike[i])
-        okvir = torch.tensor(okviri[ime])
-        return tenzor, okvir
+        slika = self.slike[i]
+        okvir = okviri[self.imena[i]]
+        if self.dio == "ucenje":
+            slika, okvir = prosiri(slika, okvir)
+        return u_tenzor(slika), torch.tensor(okvir)
 
 if __name__ == "__main__":
     ucenje = Bilbordi("ucenje")
