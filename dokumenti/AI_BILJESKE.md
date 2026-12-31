@@ -17,6 +17,7 @@ odbačeno i zašto. Mjesta označena s **[dopuniti]** još trebam popuniti.
 | 2026-12-30 | Claude Code (Opus 5.6) | pregled svih 305 okvira, novi okviri na slikama 63, 83, 87, 185 i 198 iz `skup.csv` | [dopuniti] |
 | 2026-12-30 | Claude Code (Opus 5.6) | druga provjera skupa (izbačeno 34 + 7 slika), skripta `podjela.py` | [dopuniti] |
 | 2026-12-30 | Claude Code (Opus 5.6) | stranica za prepis `prepisi.py`, prijedlog kategorija i dijela prepisa | kategorije smo dogovorili zajedno; prijedloge prepisa sam provjerio i ispravio; izabrano 60 umjesto predloženih 75 slika |
+| 2026-12-31 | Claude (web) i Claude Code (Opus 5.6) | objašnjenja, kosturi koda i provjera za `src/`, proba 11 okosnica, pokretanje novih OCR modela i poređenje trojki | AI je dao kostur, a ostatak sam dopunio i ispravio ja; odluke smo donosili zajedno, a zadnju riječ sam imao ja |
 
 **Sve skripte za prikupljanje, pregled, podjelu, crtanje okvira i prepis napisao je AI (Claude Code), po
 mojim zahtjevima i odlukama.** To važi i za stranice `pregled.py`, `okviri.py` i `prepisi.py`.

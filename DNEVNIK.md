@@ -185,3 +185,36 @@ Mjesta označena s **[dopuniti]** još trebam popuniti.
 
 ### Folderi
 - Skripte sam stavio u `skripte/`, a podatke u `podaci/`. Skripte se pokreću iz glavnog foldera, npr. `python skripte/okviri.py`.
+
+## 2026-12-31
+
+### Odgovori profesora
+- Mapillary fotografije su dozvoljene. Izvor i slabiji kvalitet treba opisati i pokazati koliko utiču na rezultat.
+- Destilacija je dozvoljena ako je veliki model samo učitelj. Porede se rezultati s njom i bez nje.
+- Kombinacija OCR-a i vision modela je dozvoljena ako radi lokalno i čita samo izrez bilborda.
+
+### Mreža (`src/model.py`)
+- **Izabrano:** gotovi slojevi ConvNeXt-Tiny naučeni na ImageNetu i moja glava od dvije konvolucije.
+- **Zašto gotovi slojevi:** 201 slika za učenje je malo da mreža od nule nauči prepoznavati oblike.
+- **Zašto ConvNeXt:** u probi 11 okosnica imao je prosječan IoU 0,585 na odabiru, a ResNet18 0,519. Prosjek je
+  zadnjih 5 epoha; ConvNeXt je pokrenut dvaput, ResNet18 jednom. Probnu skriptu napisao je AI, a glava je
+  bila nešto drugačija od moje. Skup za provjeru nije korišten.
+- **Šta vraća:** slika je podijeljena na 9x16 polja. Svako daje ocjenu, pomak x i y, širinu i visinu.
+  Okvir daje polje s najvećom ocjenom.
+- **Slabost:** na ulazu 512x288 srednji bilbord je oko 63x44 piksela, a polje je 32x32. Zato ću probati veću sliku.
+
+### Greška pri učenju (`src/ucenje.py`)
+- **Izabrano:** zbir tri greške: pogrešno polje (cross entropy), 1 - IoU i 5 * L1.
+- **Zašto L1 uz IoU:** kad se okviri ne dodiruju, IoU je 0 bez obzira na udaljenost.
+- **Provjera:** na izmišljenom tačnom izlazu greška je skoro 0, a pomjeren okvir ima IoU 0,33, isto kao ručni račun.
+
+### Plan izmjena
+- Redom: osnovna mreža, augmentacija, veća slika, destilacija. Poslije svake mjerim IoU na odabiru.
+- **Destilacija:** 840 neiskorištenih slika udaljeno je bar 80 m od slika za odabir i provjeru.
+
+### Čitanje teksta: tri modela zajedno
+- Dodao sam 12 modela na istih 20 slika odabira. Najbolji pojedinačni je i dalje Qwen3-VL 8B (F1 74%).
+- **Izabrano:** DT-OCR, Qwen3-VL 8B i Qwen3.5-9B Artemis zajedno. Riječ ostaje ako su je pročitala bar dva od tri modela.
+- **Zašto:** trojka ima F1 84,6%, najviše od svih isprobanih kombinacija. Modeli griješe na različitim riječima, pa
+  se greške jednog uglavnom odbace.
+- **Slabost:** trojka je izabrana na samo 20 slika, pa rezultat može biti malo predobar. Pravi broj daje provjera na kraju.
