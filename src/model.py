@@ -3,9 +3,12 @@ from torch import nn
 from torchvision import models
 
 class Mreza(nn.Module):
-    def __init__(self):
+    def __init__(self, gotove=True):
         super().__init__()
-        tezine = models.ConvNeXt_Tiny_Weights.IMAGENET1K_V1
+        if gotove:
+            tezine = models.ConvNeXt_Tiny_Weights.IMAGENET1K_V1
+        else:
+            tezine = None
         self.okosnica = models.convnext_tiny(weights=tezine).features
         self.glava = nn.Sequential(
             nn.Conv2d(768, 256, kernel_size=3, padding=1),

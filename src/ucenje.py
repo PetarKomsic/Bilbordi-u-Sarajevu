@@ -4,6 +4,8 @@ from torch.utils.data import DataLoader
 from podaci import Bilbordi, KORIJEN
 from model import Mreza
 import random
+import sys
+
 
 def nadji_polje(okviri, redova, kolona):
     """Za svaki okvir vraća red i kolonu polja u kojem je sredina bilborda."""
@@ -70,15 +72,16 @@ def ocijeni(mreza, ucitavac, uredjaj):
     rezultati = torch.cat(rezultati)
     return rezultati.mean().item(), (rezultati > 0.5).float().mean().item()
 
-def uci(epoha = 25):
+def uci(ime, epoha, gotove):
     uredjaj = "cuda"
     torch.manual_seed(0)
     random.seed(0)
     ucenje = DataLoader(Bilbordi("ucenje"), batch_size=8, shuffle=True)
     odabir = DataLoader(Bilbordi("odabir"), batch_size=8, shuffle=False)
-    mreza = Mreza().to(uredjaj)
+    mreza = Mreza(gotove).to(uredjaj)
+    lr_okosnice = 1e-4 if gotove else 1e-3
     optimizator = torch.optim.AdamW([
-        {"params": mreza.okosnica.parameters(), "lr": 1e-4},
+        {"params": mreza.okosnica.parameters(), "lr": lr_okosnice},
         {"params": mreza.glava.parameters(), "lr": 1e-3},
     ])
     opadanje = torch.optim.lr_scheduler.CosineAnnealingLR(optimizator, T_max = epoha)
@@ -99,7 +102,7 @@ def uci(epoha = 25):
         print(e + 1, round(zbir / len(ucenje), 3), round(prosjek, 3), round(udio, 2))
         if prosjek > najbolji:
             najbolji = prosjek
-            torch.save(mreza.state_dict(), KORIJEN / "mreza.pt")
+            torch.save(mreza.state_dict(), KORIJEN / (ime + ".pt"))
     print("najbolji IoU na odabiru:", round(najbolji, 3))
 
 def test():
@@ -118,4 +121,7 @@ def test():
     print(greska(izlaz, okviri))
 
 if __name__ == "__main__":
-    uci()
+    ime = sys.argv[1]
+    epoha = int(sys.argv[2])
+    gotove = sys.argv[3] == "gotove"
+    uci(ime, epoha, gotove)
