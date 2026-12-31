@@ -218,3 +218,13 @@ Mjesta označena s **[dopuniti]** još trebam popuniti.
 - **Zašto:** trojka ima F1 84,6%, najviše od svih isprobanih kombinacija. Modeli griješe na različitim riječima, pa
   se greške jednog uglavnom odbace.
 - **Slabost:** trojka je izabrana na samo 20 slika, pa rezultat može biti malo predobar. Pravi broj daje provjera na kraju.
+
+### Prvo učenje: osnovna mreža
+- **Postavke:** 201 slika na 512x288, 25 epoha, po 8 slika, bez augmentacije i destilacije. Učeno na Kaggleu
+  (`src/ucenje.py`), da se ne optereti moja grafička kartica.
+- **Rezultat na odabiru:** najbolji prosječan IoU 0,613 (19. epoha), a 78% slika ima IoU preko 0,5. Skup za provjeru nije korišten.
+- **Šta se vidi:** od 17. epohe IoU stoji oko 0,60, a greška na učenju i dalje pada (0,25 na 0,15). Mreža tada
+  uglavnom uči slike napamet, pa je sljedeća augmentacija.
+- **Gdje griješi:** od 40 slika na dvije je potpuno promašila bilbord. Na manjoj polovini bilborda (do 60 piksela
+  širine) prosječan IoU je 0,57, a na većoj 0,66.
+- Ovo je početna tačka: svaka sljedeća izmjena se poredi s njom.
