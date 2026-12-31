@@ -1,5 +1,10 @@
 import torch
 import torch.nn.functional as F
+from torch.utils.data import DataLoader
+from podaci import Bilbordi, KORIJEN
+from model import Mreza
+
+
 def nadji_polje(okviri, redova, kolona):
     """Za svaki okvir vraća red i kolonu polja u kojem je sredina bilborda."""
     sredinaX = (okviri[:, 0] + okviri[:, 2]) / 2
@@ -48,7 +53,55 @@ def greska(izlaz, okviri):
     greska_iou = (1 - iou(pogodak, okviri)).mean()
     greska_l1 = F.l1_loss(pogodak, okviri)
     return greska_polja + greska_iou + greska_l1*5
-if __name__ == "__main__":
+
+def ocijeni(mreza, ucitavac, uredjaj):
+    """Prosječan IoU i udio slika s IoU preko 0.5"""
+    mreza.eval()
+    rezultati = []
+    with torch.no_grad():
+        for slike, okviri in ucitavac:
+            izlaz = mreza(slike.to(uredjaj))
+            kolona = izlaz.shape[3]
+            polje = izlaz[:, 0].flatten(1).argmax(dim=1)
+            r = polje // kolona
+            k = polje % kolona
+            pogodak = u_okvir(izlaz, r, k)
+            rezultati.append(iou(pogodak, okviri.to(uredjaj)))
+    rezultati = torch.cat(rezultati)
+    return rezultati.mean().item(), (rezultati > 0.5).float().mean().item()
+
+def uci(epoha = 25):
+    uredjaj = "cuda"
+    torch.manual_seed(0)
+    ucenje = DataLoader(Bilbordi("ucenje"), batch_size=8, shuffle=True)
+    odabir = DataLoader(Bilbordi("odabir"), batch_size=8, shuffle=False)
+    mreza = Mreza().to(uredjaj)
+    optimizator = torch.optim.AdamW([
+        {"params": mreza.okosnica.parameters(), "lr": 1e-4},
+        {"params": mreza.glava.parameters(), "lr": 1e-3},
+    ])
+    opadanje = torch.optim.lr_scheduler.CosineAnnealingLR(optimizator, T_max = epoha)
+    najbolji = 0
+    for e in range(epoha):
+        mreza.train()
+        zbir = 0
+        for slike, okviri in ucenje:
+            slike, okviri = slike.to(uredjaj), okviri.to(uredjaj)
+            g = greska(mreza(slike), okviri)
+            optimizator.zero_grad()
+            g.backward()
+            optimizator.step()
+            zbir += g.item()
+        opadanje.step()
+
+        prosjek, udio = ocijeni(mreza, odabir, uredjaj)
+        print(e + 1, round(zbir / len(ucenje), 3), round(prosjek, 3), round(udio, 2))
+        if prosjek > najbolji:
+            najbolji = prosjek
+            torch.save(mreza.state_dict(), KORIJEN / "mreza.pt")
+    print("najbolji IoU na odabiru:", round(najbolji, 3))
+
+def test():
     okviri = torch.tensor([[0.25, 0.30, 0.45, 0.50], [0.50, 0.10, 0.70, 0.30]])
     r, k = nadji_polje(okviri, 9, 16)
     print(r, k)
@@ -62,3 +115,6 @@ if __name__ == "__main__":
     izlaz[0, 0, 3, 5] = 10  # velika ocjena tacnom polju
     izlaz[1, 0, 1, 9] = 10
     print(greska(izlaz, okviri))
+
+if __name__ == "__main__":
+    uci()

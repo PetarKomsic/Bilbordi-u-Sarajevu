@@ -14,3 +14,6 @@ __pycache__/
 
 # Postavke PyCharma
 .idea/
+
+# Naucena mreza (118 MB, GitHub prima najvise 100 MB po fajlu)
+*.pt
