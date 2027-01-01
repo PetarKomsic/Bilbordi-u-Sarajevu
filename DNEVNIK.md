@@ -273,6 +273,17 @@ način. Brojevi iz ta dva mjerenja se ne porede.
 
 Mjereno na 236 slika podijeljenih na 5 dijelova, prosjek 3 sjemena, zadnja epoha.
 
+### Destilacija i lupa
+Probao sam dvije izmjene, istom unakrsnom provjerom na 236 slika i sa 3 sjemena. Kod destilacije mreža prvo uči na 367
+slika koje je označio Grounding DINO, a ja pregledao, pa na mojim ručnim okvirima. IoU je porastao s 0,650 na 0,711. Kad
+mreža jednako dugo uči samo na ručnim slikama, dobije 0,673, pa dobitak nije samo od dužeg učenja.
+
+Lupa je druga mreža. Ona gleda uvećan izrez oko nađenog bilborda i popravlja okvir. IoU je s njom 0,722, ali ne smanjuje
+broj potpunih promašaja.
+
+Lupa okvir uvijek odsiječe na ivicu slike, a ostale mreže ne. Kad se svi okviri odsijeku jednako, destilacija donosi
+0,055, a lupa 0,059. Kod za oba eksperimenta napisao je AI.
+
 ### Izbor jezičkog modela
 Poredio sam 7 otvorenih modela na 60 slika, nijednu iz skupa za provjeru. Modeli su dobili isti OCR tekst i istu
 memoriju kao na mojoj kartici (oko 7,3 GB). Mjerio sam pet polja: ko, šta, kategorija, kontakt i jezik. Tačne
