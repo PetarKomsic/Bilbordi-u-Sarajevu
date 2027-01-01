@@ -8,8 +8,8 @@ import math
 import random
 
 
-SIRINA = 512
-VISINA = 288
+SIRINA = 768
+VISINA = 448
 KORIJEN = Path(__file__).resolve().parent.parent
 
 PROSJEK = torch.tensor([0.485, 0.456, 0.406]).view(3,1,1)

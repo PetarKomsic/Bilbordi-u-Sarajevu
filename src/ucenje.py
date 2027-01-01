@@ -72,13 +72,16 @@ def ocijeni(mreza, ucitavac, uredjaj):
     rezultati = torch.cat(rezultati)
     return rezultati.mean().item(), (rezultati > 0.5).float().mean().item()
 
-def uci(ime, epoha, gotove):
+def uci(ime, epoha, gotove, pocetak=None):
     uredjaj = "cuda"
     torch.manual_seed(0)
     random.seed(0)
     ucenje = DataLoader(Bilbordi("ucenje"), batch_size=8, shuffle=True)
     odabir = DataLoader(Bilbordi("odabir"), batch_size=8, shuffle=False)
     mreza = Mreza(gotove).to(uredjaj)
+    if pocetak is not None:
+        tezine = torch.load(pocetak, map_location=uredjaj)
+        mreza.load_state_dict(tezine)
     lr_okosnice = 1e-4 if gotove else 1e-3
     optimizator = torch.optim.AdamW([
         {"params": mreza.okosnica.parameters(), "lr": lr_okosnice},
@@ -124,4 +127,7 @@ if __name__ == "__main__":
     ime = sys.argv[1]
     epoha = int(sys.argv[2])
     gotove = sys.argv[3] == "gotove"
-    uci(ime, epoha, gotove)
+    pocetak = None
+    if len(sys.argv) > 4:
+        pocetak = sys.argv[4]
+    uci(ime, epoha, gotove, pocetak)
