@@ -228,3 +228,21 @@ Mjesta označena s **[dopuniti]** još trebam popuniti.
 - **Gdje griješi:** od 40 slika na dvije je potpuno promašila bilbord. Na manjoj polovini bilborda (do 60 piksela
   širine) prosječan IoU je 0,57, a na većoj 0,66.
 - Ovo je početna tačka: svaka sljedeća izmjena se poredi s njom.
+
+### Augmentacija
+- **Zašto:** imam samo 201 sliku za učenje, a dio je slabije kvalitete. Ne živim u Sarajevu, pa mi je teško uslikati
+  300 slika. Izmijenjena slika je za mrežu skoro kao novi kadar istog bilborda.
+- **Ogledalo:** tekst bude naopako, ali to ne smeta. Mreža traži bilbord, a tekst čitaju OCR modeli.
+- **Izrez do 35%:** simulira drugi kadar i pomjeranje kamere. Bilbord uvijek ostaje cijeli, jer je on ono što mreža
+  uči da nađe.
+- **Ekspozicija do 1 blende:** simulira tamnije i svjetlije doba dana. Kao fotograf radim u koracima od jedne blende:
+  promjena se vidi, a slika ostaje upotrebljiva.
+- **Kontrast i balans bijele:** simuliraju različite kamere i toplije ili hladnije svjetlo, npr. ljeto i zimu.
+- **Odbačeno:** zamućenje, jer sam mutne slike izbacio već pri izboru. Šum, nagib i jake boje, jer sam procijenio da ne
+  bi puno donijeli. To nisam testirao.
+
+### Mreža od nule
+- **Zašto:** zadatak dopušta oba načina, pa sam htio sam provjeriti je li prenos učenja stvarno bolji.
+- **Rezultat na odabiru (40 slika), s augmentacijom:** gotove težine 0,655 za 25 epoha. Od nule 0,194 za 25 i 0,366 za
+  200 epoha.
+- **Zaključak:** ostaju gotove težine. Iznenadilo me koliko je dobar rezultat već poslije malo epoha.
