@@ -272,3 +272,20 @@ način. Brojevi iz ta dva mjerenja se ne porede.
 | + slika 768x448 | 0,650 | 80% | 21 |
 
 Mjereno na 236 slika podijeljenih na 5 dijelova, prosjek 3 sjemena, zadnja epoha.
+
+### Izbor jezičkog modela
+Poredio sam 7 otvorenih modela na 60 slika, nijednu iz skupa za provjeru. Modeli su dobili isti OCR tekst i istu
+memoriju kao na mojoj kartici (oko 7,3 GB). Mjerio sam pet polja: ko, šta, kategorija, kontakt i jezik. Tačne
+vrijednosti popunio sam ručno, a tačnost polja "ko" i "šta" je prema njima ocijenio AI, bez imena modela. I kod za
+poređenje je napisao AI.
+
+- **Rezultat:** DeepSeek distill 9B i Defiant Fable 9B 234 od 300, Gemma 4 12B 229, Neutrino-2 221, Qwen3-VL 8B 216.
+  Prva tri su izjednačena: razlika je u granicama slučajnosti.
+- **Zasad vodi Gemma 4 12B:** kod izjednačenog rezultata biram brži model. Ona odgovara bez razmišljanja, za 3,2 s na
+  mojoj kartici.
+- **Zašto QAT verzija:** model od 12 milijardi parametara u punoj preciznosti ne stane u 8 GB, pa se mora smanjiti na
+  oko 4 bita. Obična kvantizacija to radi poslije učenja i model pritom izgubi dio tačnosti. Kod QAT-a
+  (quantization-aware training) model se već pri učenju navikava na 4 bita, pa bi trebao izgubiti manje. Običnu i QAT
+  verziju nisam poredio.
+- **Veći modeli:** provjeravam i modele od oko 14 GB, koji bi radili dijelom na kartici, a dijelom u RAM-u. Uzimam ih
+  samo ako su jasno bolji.
