@@ -1,0 +1,5 @@
+gemma4-12b     {'ko': 39.5, 'sta': 38.5, 'kategorija': 46.0, 'jezik': 50.0, 'kontakt': 56.0} ukupno 230.0 /300 | prema Gemmi 12B +0.0 (+0.0 do +0.0)
+gemma4-26b_r   {'ko': 38.5, 'sta': 38.5, 'kategorija': 48.0, 'jezik': 53.0, 'kontakt': 54.0} ukupno 232.0 /300 | prema Gemmi 12B +2.0 (-11.0 do +15.0)
+qwen36-35b_r   {'ko': 40.5, 'sta': 43.5, 'kategorija': 48.0, 'jezik': 49.0, 'kontakt': 56.0} ukupno 237.0 /300 | prema Gemmi 12B +7.0 (-5.0 do +19.0)
+qwen4-35b_bez  {'ko': 39.5, 'sta': 40.5, 'kategorija': 44.0, 'jezik': 48.0, 'kontakt': 55.0} ukupno 227.0 /300 | prema Gemmi 12B -3.0 (-16.0 do +8.0)
+qwen4-35b_r    {'ko': 41.5, 'sta': 41.5, 'kategorija': 46.0, 'jezik': 55.0, 'kontakt': 56.0} ukupno 240.0 /300 | prema Gemmi 12B +10.0 (+0.0 do +20.0)

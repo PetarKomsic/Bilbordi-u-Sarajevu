@@ -298,8 +298,10 @@ poređenje je napisao AI.
   oko 4 bita. Obična kvantizacija to radi poslije učenja i model pritom izgubi dio tačnosti. Kod QAT-a
   (quantization-aware training) model se već pri učenju navikava na 4 bita, pa bi trebao izgubiti manje. Običnu i QAT
   verziju nisam poredio.
-- **Veći modeli:** provjeravam i modele od oko 14 GB, koji bi radili dijelom na kartici, a dijelom u RAM-u. Uzimam ih
-  samo ako su jasno bolji.
+- **Veći modeli:** na istih 60 slika probao sam i modele od oko 14 do 16 GB. Najbolji je bio Qwen4 35B s 240 od 300, a
+  Gemma 4 12B ima 230 (nejasni odgovori broje se kao pola boda). Razlika nije dokazana: raspon je od 0 do +20. Muse
+  Glimmer i Inkling prekinuo sam jer im je trebalo oko 19 s po slici.
+- **Izabrano:** Gemma 4 12B. Staje cijela na moju karticu, a dvostruko veći modeli nisu dokazano bolji.
 
 ### Cijeli lanac
 Konačna mreža je destilacija s lupom. Tri takva para glasaju, a svaka ivica okvira je srednja od tri vrijednosti. U
