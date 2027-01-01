@@ -259,3 +259,16 @@ Kod za ove eksperimente napisao je AI.
 Probao sam i ulaz 1024x576, istom unakrsnom provjerom. Sa sjemenom 0 IoU je bio 0.627, a na 768x448 0.655, pa ostaje
 768x448. Ni na malim bilbordima nije bilo bolje. Ostala dva sjemena nisam pokretao, jer po mom pravilu izmjena bez
 poboljšanja ne ide dalje. Kod za eksperiment napisao je AI.
+
+### Stanje mreže po koracima
+Prve rezultate (0,613 i 0,655) mjerio sam na 40 slika odabira i uzimao najbolju epohu. To je premalo slika, a biranje
+najbolje epohe daje malo ljepši broj. Zato sam prešao na unakrsnu provjeru i sva stanja mreže izmjerio ponovo na isti
+način. Brojevi iz ta dva mjerenja se ne porede.
+
+| Stanje mreže | IoU | Udio > 0,5 | Potpuni promašaji |
+|---|---|---|---|
+| osnovna, 512x288 | 0,576 | 73% | 29 |
+| + augmentacija | 0,612 | 78% | 29 |
+| + slika 768x448 | 0,650 | 80% | 21 |
+
+Mjereno na 236 slika podijeljenih na 5 dijelova, prosjek 3 sjemena, zadnja epoha.
