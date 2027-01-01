@@ -300,3 +300,17 @@ poređenje je napisao AI.
   verziju nisam poredio.
 - **Veći modeli:** provjeravam i modele od oko 14 GB, koji bi radili dijelom na kartici, a dijelom u RAM-u. Uzimam ih
   samo ako su jasno bolji.
+
+### Cijeli lanac
+Konačna mreža je destilacija s lupom. Tri takva para glasaju, a svaka ivica okvira je srednja od tri vrijednosti. U
+unakrsnoj provjeri IoU je 0,745.
+
+Lanac (okvir, izrez, čitanje, jezički model) probao sam na 58 prepisanih slika, s okvirima mreža koje te slike nisu
+vidjele. S ručnim okvirom F1 teksta je 84,7%, a s okvirom mreže 76,5%. Od 290 polja tačno je 207, a s ručnim okvirom
+221. Najviše se gubi kad okvir odsiječe ivicu bilborda.
+
+Zato izrez za čitanje širim za 10% sa svake strane. F1 je u istoj probi porastao sa 76,2% na 79,0%, a kontakt je tačan
+na 55 umjesto na 49 slika. Ukupan broj tačnih polja nije dokazano veći (209 prema 206).
+
+Tri modela zajedno čitaju bolje nego sam Qwen3-VL: F1 je 76,5% prema 71,3%. Kod lanca napisao je AI, a ocijenio je i
+polja "ko" i "šta".

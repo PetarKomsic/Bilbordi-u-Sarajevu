@@ -1,0 +1,10 @@
+lokalno 0  F1 76.5% nadjeno 70.1% precizno 84.1% | prema rub 0 +0.3% (-0.5% do +1.0%) | kat 40 jezik 47 kontakt 50
+rub 0      F1 76.2% nadjeno 69.3% precizno 84.6% | prema rub 0 +0.0% (+0.0% do +0.0%) | kat 40 jezik 48 kontakt 49
+rub 5      F1 77.4% nadjeno 71.3% precizno 84.6% | prema rub 0 +1.2% (-0.9% do +3.2%) | kat 39 jezik 48 kontakt 51
+rub 10     F1 79.0% nadjeno 73.8% precizno 84.9% | prema rub 0 +2.8% (+0.0% do +5.6%) | kat 41 jezik 46 kontakt 55
+10 - 5: +1.6% (-0.5% do +4.2%)
+lokalno 0 {'ko': 35, 'sta': 35, 'kategorija': 40, 'jezik': 47, 'kontakt': 50} ukupno 207 /290 | prema rub 0 1 (-3.7 do +6.7)
+rub 0 {'ko': 35, 'sta': 34, 'kategorija': 40, 'jezik': 48, 'kontakt': 49} ukupno 206 /290 | prema rub 0 0 (+0.0 do +0.0)
+rub 5 {'ko': 35, 'sta': 33, 'kategorija': 39, 'jezik': 48, 'kontakt': 51} ukupno 206 /290 | prema rub 0 0 (-7.0 do +7.7)
+rub 10 {'ko': 33, 'sta': 34, 'kategorija': 41, 'jezik': 46, 'kontakt': 55} ukupno 209 /290 | prema rub 0 3 (-6.2 do +13.1)
+F1 rub 10 - 0: donja granica 0.00032 | udio izvlacenja iznad nule 0.97625

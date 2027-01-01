@@ -1,0 +1,9 @@
+destilacija: pojedinacno 0.718
+  prosjek: 0.712 razlika -0.006 (-0.016 do +0.003), >0.5 84%, promasaja 24
+  medijana: 0.726 razlika +0.008 (-0.001 do +0.016), >0.5 86%, promasaja 18
+  slaganje: 0.727 razlika +0.009 (+0.000 do +0.016), >0.5 86%, promasaja 18
+spoj: pojedinacno 0.732
+  prosjek: 0.721 razlika -0.012 (-0.023 do -0.001), >0.5 86%, promasaja 23
+  medijana: 0.745 razlika +0.013 (+0.002 do +0.023), >0.5 89%, promasaja 20
+  slaganje: 0.746 razlika +0.014 (+0.003 do +0.025), >0.5 89%, promasaja 19
+promaseno u sva 3 sjemena: 11
