@@ -254,3 +254,8 @@ Mrežu sam provjerio unakrsnom provjerom na 5 dijelova (236 slika), na Kaggleu. 
 0.612, a veća ulazna slika (768x448) na 0.650, oba puta u prosjeku 3 sjemena. Manja brzina učenja, jači weight decay i
 zamrzavanje okosnice nisu donijeli dokazano poboljšanje, pa ih nisam uzeo. Najslabiji rezultat je na malim bilbordima.
 Kod za ove eksperimente napisao je AI.
+
+### Ulaz 1024x576
+Probao sam i ulaz 1024x576, istom unakrsnom provjerom. Sa sjemenom 0 IoU je bio 0.627, a na 768x448 0.655, pa ostaje
+768x448. Ni na malim bilbordima nije bilo bolje. Ostala dva sjemena nisam pokretao, jer po mom pravilu izmjena bez
+poboljšanja ne ide dalje. Kod za eksperiment napisao je AI.
