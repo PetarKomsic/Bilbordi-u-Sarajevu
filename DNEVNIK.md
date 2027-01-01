@@ -246,3 +246,11 @@ Mjesta označena s **[dopuniti]** još trebam popuniti.
 - **Rezultat na odabiru (40 slika), s augmentacijom:** gotove težine 0,655 za 25 epoha. Od nule 0,194 za 25 i 0,366 za
   200 epoha.
 - **Zaključak:** ostaju gotove težine. Iznenadilo me koliko je dobar rezultat već poslije malo epoha.
+
+## 2027-01-01
+
+### Unakrsna provjera: augmentacija, veća slika i postavke učenja
+Mrežu sam provjerio unakrsnom provjerom na 5 dijelova (236 slika), na Kaggleu. Augmentacija je podigla IoU s 0.576 na
+0.612, a veća ulazna slika (768x448) na 0.650, oba puta u prosjeku 3 sjemena. Manja brzina učenja, jači weight decay i
+zamrzavanje okosnice nisu donijeli dokazano poboljšanje, pa ih nisam uzeo. Najslabiji rezultat je na malim bilbordima.
+Kod za ove eksperimente napisao je AI.
