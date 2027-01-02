@@ -1,0 +1,30 @@
+OKVIRI, 73 slika, 26 mjesta
+moja mreza       IoU 0.790 (0.714 do 0.842), iznad 0.5: 67, iznad 0.75: 60, potpuno promaseno: 6
+prosjecan okvir  IoU 0.024 (0.005 do 0.048), iznad 0.5: 1, iznad 0.75: 0, potpuno promaseno: 65
+
+OKVIR MREZE, SVE SLIKE, 60 slika
+tekst, tri modela: pronadjeno 68.4%, precizno 81.0%, F1 74.2%, kvacice 52.8%
+tekst, samo Qwen3-VL: pronadjeno 69.4%, precizno 66.7%, F1 68.0%, kvacice 55.1%
+ko          31/60  52% (40% do 65%)
+sta         32/60  53% (43% do 69%)
+kategorija  40/60  67% (58% do 77%)
+jezik       48/60  80% (73% do 90%)
+kontakt     53/60  88% (79% do 95%)
+
+OKVIR MREZE, SAMO DOBRI OKVIRI (IOU > 0.5), 55 slika
+tekst, tri modela: pronadjeno 71.7%, precizno 85.7%, F1 78.1%, kvacice 54.0%
+tekst, samo Qwen3-VL: pronadjeno 72.7%, precizno 73.4%, F1 73.0%, kvacice 56.3%
+ko          30/55  55% (41% do 70%)
+sta         31/55  56% (45% do 73%)
+kategorija  37/55  67% (57% do 78%)
+jezik       44/55  80% (73% do 91%)
+kontakt     51/55  93% (83% do 98%)
+
+RUCNI OKVIR, SVE SLIKE, 60 slika
+tekst, tri modela: pronadjeno 74.8%, precizno 88.3%, F1 81.0%, kvacice 60.7%
+tekst, samo Qwen3-VL: pronadjeno 74.8%, precizno 64.8%, F1 69.4%, kvacice 53.9%
+ko          36/60  60% (50% do 73%)
+sta         34/60  57% (46% do 72%)
+kategorija  40/60  67% (57% do 79%)
+jezik       48/60  80% (73% do 90%)
+kontakt     56/60  93% (85% do 99%)

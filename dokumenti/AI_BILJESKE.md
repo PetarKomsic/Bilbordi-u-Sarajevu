@@ -23,6 +23,7 @@ odbačeno i zašto.
 | 2027-01-01 | Claude Code (Opus 5.6)                | poređenje jezičkih modela, ocjena polja "ko" i "šta"                                                              | izabrao sam Gemma 4 12B, jer veći modeli nisu bili dokazano bolji                                                                   |
 | 2027-01-01 | Claude Code (Opus 5.6)                | cijeli lanac: `okvir.py`, `server.py`, `citanje.py`, `reklama.py`, `lanac.py`                                     | kod je napisao AI, a rub od 10% sam odobrio poslije mjerenja                                                                        |
 | 2027-01-02 | Claude Code (Opus 5.6)                | prelazak `model.py` s Tiny na Small, konačno učenje                                                               | odobrio sam poslije mjerenja                                                                                                        |
+| 2027-01-02 | Claude Code (Opus 5.6)                | skripte `provjera.py` i `rucni_okviri.py`, stranica za ocjenjivanje polja "ko" i "šta"                            | ocjene sam dao sam; od 8 predloženih ispravki prihvatio sam 4                                                                       |
 
 **Sve skripte za prikupljanje, pregled, podjelu, crtanje okvira i prepis napisao je AI (Claude Code), po
 mojim zahtjevima i odlukama.** To važi i za stranice `pregled.py`, `okviri.py` i `prepisi.py`.

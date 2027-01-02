@@ -343,3 +343,17 @@ polja "ko" i "šta".
 - **Base:** nije izabran. Bez lupe je +0,017, ali raspon dodiruje nulu (-0,000 do +0,033).
 - **Slabosti:** dobitak je mali i donja granica je jedva iznad nule. Okviri su precizniji, ali mreža ne nalazi
   primjetno više bilborda.
+
+### Konačno mjerenje na skupu za provjeru
+Mrežu, rub, OCR i jezički model zaključao sam prije ovog mjerenja. Skup za provjeru pustio sam jednom, zajedno sa svih
+314 slika.
+- **Okviri (73 slike):** IoU je 0,790 (raspon 0,714 do 0,842). Na 67 slika je iznad 0,5, a 6 je potpuno promašeno.
+  Prosječan okvir ima 0,024.
+- **Tekst (60 slika):** F1 je 74,2% s okvirom mreže i 81,0% s ručnim. Sam Qwen3-VL ima 68,0% i 69,4%.
+- **Polja s okvirom mreže, pa s ručnim, od 60:** ko 31 i 36, šta 32 i 34, kategorija 40 i 40, jezik 48 i 48, kontakt
+  53 i 56.
+- **Ocjena polja "ko" i "šta":** ocijenio sam ih sam. Tačno je ako odgovor znači isto ili se na slici vidi da je
+  ispravan. AI je zatim provjerio jesam li dosljedan, pa sam promijenio četiri ocjene.
+- **Zaključak:** i s ručnim okvirom ostaje većina grešaka, pa su čitanje i jezički model slabiji dio lanca od mreže.
+- **Slabosti:** slika je malo, pa su rasponi široki (npr. "ko" 40% do 65%). Dio ocjena je stvar procjene. Kad ime firme
+  nije pročitano, model često napiše "nepoznato" ili ime proizvoda.
