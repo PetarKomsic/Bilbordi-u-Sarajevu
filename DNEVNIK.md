@@ -316,3 +316,30 @@ na 55 umjesto na 49 slika. Ukupan broj tačnih polja nije dokazano veći (209 pr
 
 Tri modela zajedno čitaju bolje nego sam Qwen3-VL: F1 je 76,5% prema 71,3%. Kod lanca napisao je AI, a ocijenio je i
 polja "ko" i "šta".
+
+### Moje pitanje za statistiku
+- **Izabrano:** razlikuju li se reklame u centru Sarajeva od reklama dalje od centra?
+- **Razmatrano:** prva tri pitanja predložio je AI, a četvrto sam dodao ja.
+
+| Pitanje | Odluka | Zašto |
+|---|---|---|
+| Centar ili dalje od centra | izabrano | za svaki bilbord imam koordinate, a obje grupe su dovoljno velike za veće razlike |
+| Koje vrste reklama najčešće daju telefon ili web | nije izabrano | kad se 253 bilborda podijele na 11 kategorija, neke grupe bi bile premale |
+| Koje kategorije najviše koriste engleski | nije izabrano | isti problem s malim grupama |
+| 2019. prema 2024-2026. | odbačeno | samo 33 bilborda iz novijih godina, nijedan unutar 3 km od centra i nijedan isti kao 2019. Razlika bi mogla biti zbog mjesta, a ne zbog godine |
+
+- **Centar:** do 3 km zračne linije od Vječne vatre. Tu je 68 bilborda, a dalje 185. Razmatrao sam i 5 km (127 i 126).
+  Grupe bi bile jednake, ali bi u centar ušla i naselja izvan njega. Granicu sam odredio prije nego što sam vidio
+  rezultate, da je ne bih podesio prema njima.
+- **Slabosti:** s ovoliko bilborda mogu dokazati samo razlike od oko 13 procentnih poena ili veće. U centru je 70%
+  slika iz 2019, a dalje 50%, pa ću isto poređenje ponoviti samo na slikama iz 2019.
+
+### Veća mreža: ConvNeXt-Small
+- **Izabrano:** ConvNeXt-Small umjesto Tiny, za prvu mrežu i za lupu.
+- **Pravilo, određeno prije konačnih rezultata:** veća mreža ulazi samo ako je zajedno s lupom bolja od Tiny + lupa i
+  ako je cijeli raspon razlike iznad nule.
+- **Rezultat (5 dijelova, 3 sjemena):** IoU 0,748 prema 0,732, razlika +0,016 (+0,002 do +0,030). S glasanjem 0,760
+  prema 0,745. Potpunih promašaja je 19 prema 20 od 236.
+- **Base:** nije izabran. Bez lupe je +0,017, ali raspon dodiruje nulu (-0,000 do +0,033).
+- **Slabosti:** dobitak je mali i donja granica je jedva iznad nule. Okviri su precizniji, ali mreža ne nalazi
+  primjetno više bilborda.
