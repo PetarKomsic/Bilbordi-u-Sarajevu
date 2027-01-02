@@ -1,7 +1,6 @@
 # Dnevnik odluka
 
 Za svaku važnu odluku pišem šta sam razmatrao, šta sam izabrao i zašto, i šta nije radilo.
-Mjesta označena s **[dopuniti]** još trebam popuniti.
 
 ## 2026-12-26
 
@@ -18,7 +17,8 @@ Mjesta označena s **[dopuniti]** još trebam popuniti.
   vrati grešku, dijeli se na četiri manje, najviše tri puta.
 
 ### Izbor kandidata
-- **Prvo probano:** 30 nasumičnih slika (`preuzmi_uzorak.py`). Zaključak: [dopuniti]
+- **Prvo probano:** 30 nasumičnih slika (`preuzmi_uzorak.py`). Zaključak: dio slika bio je
+  slabije kvalitete, pa sam tražio da se biraju slike s većom reklamom.
 - **Izabrano:** `kandidati.py` uzima jednu sliku po oznaci. Od najviše 8 slika bira onu na kojoj je
   reklama najveća, uz najmanje 150x80 piksela na slici širine 2048. Panorame se preskaču.
 - **Slabost:** jedan bilbord može imati više oznaka, pa duplikati ostaju mogući.
