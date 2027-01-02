@@ -6,10 +6,10 @@ class Mreza(nn.Module):
     def __init__(self, gotove=True):
         super().__init__()
         if gotove:
-            tezine = models.ConvNeXt_Tiny_Weights.IMAGENET1K_V1
+            tezine = models.ConvNeXt_Small_Weights.IMAGENET1K_V1
         else:
             tezine = None
-        self.okosnica = models.convnext_tiny(weights=tezine).features
+        self.okosnica = models.convnext_small(weights=tezine, stochastic_depth_prob=0.1).features
         self.glava = nn.Sequential(
             nn.Conv2d(768, 256, kernel_size=3, padding=1),
             nn.GELU(),
